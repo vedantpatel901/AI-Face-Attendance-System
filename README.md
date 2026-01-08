@@ -8,7 +8,7 @@
 [![MongoDB](https://img.shields.io/badge/MongoDB-7.0+-green.svg)](https://www.mongodb.com/)
 [![TensorFlow.js](https://img.shields.io/badge/TensorFlow.js-4.22.0-orange.svg)](https://www.tensorflow.org/js)
 [![Docker](https://img.shields.io/badge/Docker-Supported-blue.svg)](https://www.docker.com/)
-[![Docker Compose](https://img.shields.io/badge/Docker%20Compose-Included-blue.svg)](https://docs.docker.com/compose/)
+[![Deploy](https://img.shields.io/badge/Deploy-Vercel%20%2B%20Render-success.svg)](./DEPLOYMENT_GUIDE.md)
 
 *A cutting-edge attendance management system powered by AI facial recognition technology*
 
@@ -16,10 +16,10 @@
 
 [🎯 Features](#-features) •
 [🚀 Quick Start](#-quick-start) •
+[🌐 Deployment](#-deployment) •
 [🐳 Docker Setup](#-docker-setup) •
 [📖 Documentation](#-documentation) •
-[🛠️ Tech Stack](#️-tech-stack) •
-[📱 Demo](#-demo)
+[🛠️ Tech Stack](#️-tech-stack)
 
 </div>
 
@@ -407,6 +407,80 @@ cd admin && npm run dev &     # Start admin
 
 </details>
 
+---
+
+## 🌐 Deployment
+
+Deploy your Face Recognition Attendance System to production in under an hour!
+
+### 🚀 Quick Deployment (50 minutes)
+
+Follow our comprehensive guides to deploy on cloud platforms:
+
+**📋 Platform Setup:**
+- 🎨 **Frontend (Client & Admin)**: [Vercel](https://vercel.com) - Free Tier
+- 🔧 **Backend API**: [Render.com](https://render.com) - Free/Starter ($7/mo)
+- 🍃 **Database**: [MongoDB Atlas](https://mongodb.com/atlas) - Free M0
+- ☁️ **File Storage**: [ImageKit.io](https://imagekit.io) - Free Tier
+
+**📖 Step-by-Step Guides:**
+1. **[Complete Deployment Guide](./DEPLOYMENT_GUIDE.md)** - Full walkthrough with screenshots
+2. **[Deployment Checklist](./DEPLOYMENT_CHECKLIST.md)** - Task checklist for deployment
+3. **[Quick Start Guide](./DEPLOYMENT_QUICKSTART.md)** - Fast deployment in 50 minutes
+4. **[Environment Variables](./ENVIRONMENT_VARIABLES.md)** - All configuration explained
+
+### ⚡ Deployment Summary
+
+```bash
+# 1️⃣ MongoDB Atlas (~10 min)
+# Create free cluster + Get connection string
+
+# 2️⃣ Backend to Render (~15 min)
+# Deploy with Docker + Set environment variables
+
+# 3️⃣ Client to Vercel (~10 min)
+# Import repo + Configure + Deploy
+
+# 4️⃣ Admin to Vercel (~10 min)
+# Import repo + Configure + Deploy
+
+# 5️⃣ Update CORS (~5 min)
+# Update backend with frontend URLs
+
+# Total Time: ~50 minutes
+```
+
+### 💰 Cost Breakdown
+
+**Free Tier (Development/Testing):**
+- Vercel: **Free** (2 projects)
+- Render: **Free** (sleeps after 15 min)
+- MongoDB Atlas: **Free** (512MB)
+- ImageKit: **Free** (20GB/month)
+- **Total: $0/month** ✅
+
+**Production Setup:**
+- Vercel: **Free** (sufficient)
+- Render: **$7/month** (always-on)
+- MongoDB Atlas: **Free** (512MB OK for small scale)
+- ImageKit: **Free** (sufficient)
+- **Total: ~$7/month** 💵
+
+### 🔐 Post-Deployment
+
+After deployment, you'll have:
+- ✅ Client URL: `https://your-app.vercel.app`
+- ✅ Admin URL: `https://your-admin.vercel.app`
+- ✅ API URL: `https://your-api.onrender.com`
+
+**Test with default credentials:**
+```
+Admin: admin@college.edu / admin123
+Student: facerecognition@gmail.com / facestudent123
+```
+
+---
+
 ## 🐳 Docker Setup
 
 The easiest way to run the Face Recognition Attendance System is using Docker. This setup includes all services and dependencies.
@@ -638,6 +712,21 @@ docker-compose up --build
 ```
 
 ## 📖 Documentation
+
+### 🌐 Deployment Guides
+
+Ready to deploy to production? We've got you covered!
+
+- **[📘 Complete Deployment Guide](./DEPLOYMENT_GUIDE.md)** - Comprehensive step-by-step guide
+- **[✅ Deployment Checklist](./DEPLOYMENT_CHECKLIST.md)** - Quick checklist for deployment
+- **[⚡ Quick Start](./DEPLOYMENT_QUICKSTART.md)** - Get deployed in 50 minutes
+- **[🔧 Environment Variables](./ENVIRONMENT_VARIABLES.md)** - All variables explained
+
+**Deployment Stack:**
+- 🎨 **Client & Admin**: Vercel (Free Tier)
+- 🔧 **Backend API**: Render.com (Free/Starter Tier)
+- 🍃 **Database**: MongoDB Atlas (Free M0 Cluster)
+- ☁️ **Storage**: ImageKit.io (Free Tier)
 
 ### 📚 API Reference
 

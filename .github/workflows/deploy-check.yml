@@ -1,0 +1,62 @@
+name: Deploy Status Check
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  check-build:
+    runs-on: ubuntu-latest
+    
+    strategy:
+      matrix:
+        node-version: [18.x]
+    
+    steps:
+      - name: 📦 Checkout repository
+        uses: actions/checkout@v4
+      
+      - name: 🟢 Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: 'npm'
+          cache-dependency-path: |
+            client/package-lock.json
+            admin/package-lock.json
+            server/package-lock.json
+      
+      - name: 📦 Install Client Dependencies
+        working-directory: ./client
+        run: npm ci
+      
+      - name: 🏗️ Build Client
+        working-directory: ./client
+        run: npm run build
+        env:
+          VITE_API_URL: https://example-api.com
+          VITE_APP_NAME: Face Recognition System
+          VITE_IMAGEKIT_PUBLIC_KEY: public_test
+          VITE_IMAGEKIT_URL_ENDPOINT: https://ik.imagekit.io/test
+      
+      - name: 📦 Install Admin Dependencies
+        working-directory: ./admin
+        run: npm ci
+      
+      - name: 🏗️ Build Admin
+        working-directory: ./admin
+        run: npm run build
+        env:
+          VITE_API_URL: https://example-api.com
+          VITE_APP_NAME: Admin Panel
+          VITE_IMAGEKIT_PUBLIC_KEY: public_test
+          VITE_IMAGEKIT_URL_ENDPOINT: https://ik.imagekit.io/test
+      
+      - name: 📦 Install Server Dependencies
+        working-directory: ./server
+        run: npm ci
+      
+      - name: ✅ All Builds Successful
+        run: echo "✅ All builds completed successfully!"

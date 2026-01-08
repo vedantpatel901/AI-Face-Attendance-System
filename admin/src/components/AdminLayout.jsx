@@ -54,6 +54,12 @@ const navigation = [
     icon: Calendar, 
     description: 'Manage events and attendance' 
   },
+  { 
+    name: 'Settings', 
+    href: '/settings', 
+    icon: Settings, 
+    description: 'Configure system settings' 
+  },
 ]
 
 const AdminLayout = ({ children }) => {

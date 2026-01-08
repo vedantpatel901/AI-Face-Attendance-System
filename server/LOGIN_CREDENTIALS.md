@@ -58,8 +58,25 @@ curl -X GET http://localhost:4000/api/users \
 - **8 Departments** (CS, IT, ECE, ME, CE, EE, MATH, PHY)
 - **118 Users** (3 admins, 15 faculty, 100 students)
 - **25 Events** (various types and dates)
-- **2,627 Attendance Records** (30 days of data)
-- **668 Event Attendance Records** (event participation data)
+- **Attendance Records** (30 days of historical data)
+- **Event Attendance Records** (event participation data)
+- **Attendance Settings** (default time: 9:00 AM, configurable via admin panel)
+
+### Admin Panel Features:
+1. **Dashboard** - Overview of system statistics
+2. **Users Management** - Manage users and permissions
+3. **Attendance Records** - View and manage attendance data
+4. **Departments** - Organize users by department
+5. **Events** - Manage events and event attendance
+6. **Settings** - Configure attendance time and tracking preferences (NEW!)
+
+### Settings Configuration (NEW):
+- Access via admin panel: `http://localhost:5174/settings`
+- Configure default attendance time (default: 9:00 AM)
+- Set late threshold (default: 15 minutes)
+- Enable/disable late and absence tracking
+- Auto-mark absent feature
+- Select working days (default: Monday-Friday)
 
 ### Next Steps:
 1. Start your server: `npm run dev`

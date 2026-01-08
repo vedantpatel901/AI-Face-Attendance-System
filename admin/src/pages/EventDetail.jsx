@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import axios from 'axios'
 import toast from 'react-hot-toast'
@@ -14,7 +14,7 @@ const EventDetail = () => {
   const [showQR, setShowQR] = useState(false)
   const [attendeeCount, setAttendeeCount] = useState(0)
 
-  const fetchEventData = useCallback(async () => {
+  const fetchEventData = async () => {
     setLoading(true)
     try {
       const eventResponse = await axios.get(`/api/events/${id}`)
@@ -32,11 +32,11 @@ const EventDetail = () => {
     } finally {
       setLoading(false)
     }
-  }, [id, navigate])
+  }
 
   useEffect(() => {
     fetchEventData()
-  }, [fetchEventData])
+  }, [id])
 
   const handleDelete = async () => {
     if (!window.confirm('Are you sure you want to delete this event? All attendance records for this event will also be deleted.')) {

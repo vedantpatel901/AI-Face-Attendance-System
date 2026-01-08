@@ -155,11 +155,11 @@ const EventDetailInfo = ({
           <h2 className="text-lg font-semibold text-gray-900 mb-4">QR Code</h2>
           
           <div className="text-center">
-            {showQR && event.qrCode ? (
+            {showQR && event.qrCodeData?.value ? (
               <div className="space-y-4">
                 <div className="flex justify-center">
                   <QRCodeSVG 
-                    value={event.qrCode} 
+                    value={event.qrCodeData.value} 
                     size={200}
                     level="M"
                     includeMargin={true}
@@ -173,13 +173,13 @@ const EventDetailInfo = ({
               <div className="py-8">
                 <QrCode className="w-16 h-16 text-gray-400 mx-auto mb-4" />
                 <p className="text-gray-600 mb-4">
-                  {event.qrCode ? 'Click to show QR code' : 'No QR code available'}
+                  {event.qrCodeData?.value ? 'Click to show QR code' : 'No QR code available'}
                 </p>
               </div>
             )}
             
             <div className="flex flex-col gap-2 mt-4">
-              {event.qrCode && (
+              {event.qrCodeData?.value && (
                 <Button
                   variant="outline"
                   onClick={() => setShowQR(!showQR)}

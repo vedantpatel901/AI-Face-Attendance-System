@@ -56,13 +56,34 @@ The seeder will generate:
 - 40-80% attendance rate per event
 - Realistic participation patterns
 
+#### ⚙️ **Attendance Settings**
+- Default attendance time: 9:00 AM
+- Late threshold: 15 minutes
+- Working days: Monday to Friday
+- Configurable tracking options
+
 ### Default Login Credentials
 
-**Password for all users:** `password123`
+#### 🔐 **Hardcoded Accounts (Always Available)**
 
-**Sample Admin Login:**
-- Check the console output after running the seeder for specific admin email addresses
-- All emails follow the pattern: `firstname.lastname@domain.edu`
+**👑 Admin Account:**
+- Email: `admin@college.edu`
+- Password: `admin123`
+- Registration ID: `ADMIN123`
+
+**👨‍🏫 Faculty Account:**
+- Email: `facultyfacerecognition@gmail.com`
+- Password: `facultyface123`
+- Registration ID: `FAC001`
+
+**👨‍🎓 Student Account:**
+- Email: `facerecognition@gmail.com`
+- Password: `facestudent123`
+- Registration ID: `STU0001`
+
+**Other Generated Users:**
+- Password: `password123`
+- Check console output for specific email addresses
 
 ### Testing Your API
 

@@ -13,6 +13,7 @@ import attendanceRoutes from './routes/attendance.js';
 import departmentRoutes from './routes/departments.js';
 import eventRoutes from './routes/events.js';
 import demoRoutes from './routes/demo.js';
+import settingsRoutes from './routes/settings.js';
 
 // Load environment variables
 dotenv.config({ path: './.env.local' });
@@ -156,6 +157,9 @@ app.use('/api/departments', departmentRoutes);
 
 // Event management routes
 app.use('/api/events', eventRoutes);
+
+// Settings routes
+app.use('/api/settings', settingsRoutes);
 
 // Demo and testing routes
 app.use('/api/demo', demoRoutes);

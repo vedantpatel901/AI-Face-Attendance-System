@@ -1,7 +1,8 @@
 /**
- * Enhanced Home Template for Face Recognition Attendance System API
- * Modern, responsive HTML page with comprehensive API documentation
- * Created by Aayush Vaghela (https://github.com/AAYUSH412)
+ * Face Recognition Attendance System - API Home Template
+ * Ultra-Modern Design with Interactive Features
+ * Created by Aayush Vaghela (@AAYUSH412)
+ * Version: 2.0.0 - January 2026
  */
 
 const hometemplate = () => {
@@ -18,496 +19,713 @@ const hometemplate = () => {
     timeZoneName: 'short'
   });
 
-  return `
-<!DOCTYPE html>
+  return `<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Face Recognition Attendance System API - A cutting-edge attendance management system powered by AI facial recognition technology">
+    <meta name="description" content="Face Recognition Attendance System API - Next-generation attendance management powered by AI and facial recognition">
     <meta name="author" content="Aayush Vaghela">
-    <meta name="keywords" content="face recognition, attendance system, API, Node.js, Express, MongoDB, JWT, AI, machine learning">
+    <meta name="keywords" content="face recognition, attendance, API, AI, machine learning, Node.js, Express, MongoDB">
     <meta property="og:title" content="Face Recognition Attendance System API">
-    <meta property="og:description" content="Secure API for Face Recognition Based Attendance Management">
+    <meta property="og:description" content="Secure, scalable, and intelligent attendance management system">
     <meta property="og:type" content="website">
-    <title>🔐 Face Recognition Attendance System API</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔐</text></svg>">
+    <meta name="theme-color" content="#667eea">
+    <title>🎯 Face Recognition Attendance System API</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
     <style>
-        /* Modern CSS Reset */
+        /* ==================== CSS RESET & BASE STYLES ==================== */
         *, *::before, *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-        
-        /* CSS Custom Properties */
+
         :root {
-            --primary-color: #667eea;
-            --secondary-color: #764ba2;
-            --accent-color: #f093fb;
-            --success-color: #27ae60;
-            --warning-color: #f39c12;
-            --error-color: #e74c3c;
-            --text-primary: #2c3e50;
-            --text-secondary: #7f8c8d;
-            --text-light: #95a5a6;
+            /* Primary Colors */
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --success-gradient: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            --warning-gradient: linear-gradient(135deg, #f2994a 0%, #f2c94c 100%);
+            
+            /* Solid Colors */
+            --primary: #667eea;
+            --secondary: #764ba2;
+            --success: #11998e;
+            --warning: #f2994a;
+            --error: #ef4444;
+            
+            /* Text Colors */
+            --text-primary: #1a202c;
+            --text-secondary: #4a5568;
+            --text-light: #718096;
+            --text-white: #ffffff;
+            
+            /* Background Colors */
+            --bg-primary: #ffffff;
+            --bg-secondary: #f7fafc;
             --bg-card: rgba(255, 255, 255, 0.95);
             --bg-overlay: rgba(255, 255, 255, 0.1);
-            --shadow-light: 0 5px 15px rgba(0, 0, 0, 0.08);
-            --shadow-medium: 0 10px 30px rgba(0, 0, 0, 0.1);
-            --shadow-heavy: 0 15px 40px rgba(0, 0, 0, 0.2);
-            --border-radius: 15px;
-            --border-radius-small: 8px;
-            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            
+            /* Shadows */
+            --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            --shadow-glow: 0 0 20px rgba(102, 126, 234, 0.4);
+            
+            /* Radius */
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --radius-full: 9999px;
+            
+            /* Spacing */
+            --space-xs: 4px;
+            --space-sm: 8px;
+            --space-md: 16px;
+            --space-lg: 24px;
+            --space-xl: 32px;
+            --space-2xl: 48px;
+            
+            /* Transitions */
+            --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-base: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
         }
-        
-        /* Dark mode support */
+
         @media (prefers-color-scheme: dark) {
             :root {
-                --text-primary: #ecf0f1;
-                --text-secondary: #bdc3c7;
-                --text-light: #95a5a6;
-                --bg-card: rgba(44, 62, 80, 0.95);
-                --bg-overlay: rgba(0, 0, 0, 0.2);
+                --text-primary: #f7fafc;
+                --text-secondary: #e2e8f0;
+                --text-light: #cbd5e0;
+                --bg-primary: #1a202c;
+                --bg-secondary: #2d3748;
+                --bg-card: rgba(45, 55, 72, 0.95);
             }
         }
-        
-        /* Base Styles */
+
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', sans-serif;
             line-height: 1.6;
             color: var(--text-primary);
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 50%, var(--accent-color) 100%);
+            background: var(--primary-gradient);
             min-height: 100vh;
-            scroll-behavior: smooth;
             overflow-x: hidden;
+            position: relative;
         }
-        
-        /* Animated background particles */
-        .background-animation {
+
+        /* ==================== ANIMATED BACKGROUND ==================== */
+        .animated-bg {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            z-index: -1;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="1" fill="rgba(255,255,255,0.1)"/></svg>') repeat;
-            animation: float 20s infinite linear;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
         }
-        
-        @keyframes float {
-            0% { transform: translateY(0) rotate(0deg); }
-            100% { transform: translateY(-100vh) rotate(360deg); }
+
+        .animated-bg::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(118, 75, 162, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(240, 147, 251, 0.1) 0%, transparent 50%);
+            animation: float-bg 20s ease-in-out infinite;
         }
-        
-        /* Container */
+
+        @keyframes float-bg {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(120deg); }
+            66% { transform: translate(-20px, 20px) rotate(240deg); }
+        }
+
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float-particles linear infinite;
+        }
+
+        @keyframes float-particles {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) scale(1);
+                opacity: 0;
+            }
+        }
+
+        /* ==================== MAIN CONTAINER ==================== */
         .container {
             max-width: 1400px;
             margin: 0 auto;
-            padding: 20px;
+            padding: var(--space-lg);
             position: relative;
             z-index: 1;
         }
-        
-        /* Header */
+
+        /* ==================== HEADER ==================== */
         .header {
-            text-align: center;
             background: var(--bg-card);
-            padding: 60px 40px;
-            border-radius: var(--border-radius);
-            margin-bottom: 40px;
-            box-shadow: var(--shadow-medium);
-            backdrop-filter: blur(10px);
+            border-radius: var(--radius-xl);
+            padding: var(--space-2xl) var(--space-xl);
+            margin-bottom: var(--space-2xl);
+            box-shadow: var(--shadow-2xl);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
             position: relative;
             overflow: hidden;
+            text-align: center;
         }
-        
+
         .header::before {
             content: '';
             position: absolute;
             top: 0;
             left: 0;
             right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+            height: 5px;
+            background: var(--primary-gradient);
         }
-        
+
+        .header-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+            background: var(--primary-gradient);
+            color: var(--text-white);
+            padding: var(--space-sm) var(--space-lg);
+            border-radius: var(--radius-full);
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: var(--space-lg);
+            animation: float-badge 3s ease-in-out infinite;
+        }
+
+        @keyframes float-badge {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
         .header h1 {
             font-size: clamp(2rem, 5vw, 3.5rem);
-            margin-bottom: 20px;
-            font-weight: 800;
-            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            font-weight: 900;
+            margin-bottom: var(--space-md);
+            background: var(--primary-gradient);
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
-            text-shadow: none;
+            line-height: 1.2;
         }
-        
+
         .header .subtitle {
-            font-size: clamp(1rem, 3vw, 1.4rem);
+            font-size: clamp(1rem, 2.5vw, 1.25rem);
             color: var(--text-secondary);
-            margin-bottom: 30px;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
+            max-width: 800px;
+            margin: 0 auto var(--space-xl);
+            line-height: 1.7;
         }
-        
-        .status-badge {
+
+        .status-indicator {
             display: inline-flex;
             align-items: center;
-            gap: 10px;
-            background: var(--success-color);
-            color: white;
-            padding: 12px 25px;
-            border-radius: 50px;
-            font-weight: 600;
-            font-size: 1rem;
-            margin-top: 20px;
-            animation: pulse-glow 2s infinite;
-            box-shadow: 0 4px 20px rgba(39, 174, 96, 0.3);
+            gap: var(--space-md);
+            background: rgba(17, 153, 142, 0.1);
+            padding: var(--space-md) var(--space-xl);
+            border-radius: var(--radius-full);
+            border: 2px solid var(--success);
+            margin-top: var(--space-lg);
         }
-        
-        @keyframes pulse-glow {
-            0%, 100% { 
-                box-shadow: 0 4px 20px rgba(39, 174, 96, 0.3), 0 0 0 0 rgba(39, 174, 96, 0.7); 
-            }
-            50% { 
-                box-shadow: 0 4px 25px rgba(39, 174, 96, 0.4), 0 0 0 10px rgba(39, 174, 96, 0); 
-            }
-        }
-        
+
         .pulse-dot {
-            width: 12px;
-            height: 12px;
-            background: white;
+            width: 14px;
+            height: 14px;
+            background: var(--success);
             border-radius: 50%;
-            animation: pulse-dot 1.5s infinite;
+            position: relative;
+            animation: pulse 2s ease-in-out infinite;
         }
-        
-        @keyframes pulse-dot {
+
+        .pulse-dot::before {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            right: -4px;
+            bottom: -4px;
+            background: var(--success);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: pulse-ring 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
             0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.7; transform: scale(1.2); }
+            50% { opacity: 0.7; transform: scale(1.1); }
         }
-        
-        /* Navigation */
-        .nav-links {
+
+        @keyframes pulse-ring {
+            0% { transform: scale(1); opacity: 0.3; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+
+        .status-text {
+            font-weight: 700;
+            color: var(--success);
+            font-size: 1rem;
+        }
+
+        /* ==================== NAVIGATION ==================== */
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-md);
+            margin-top: var(--space-xl);
+        }
+
+        .nav-btn {
             display: flex;
-            justify-content: center;
-            gap: 20px;
-            margin-top: 30px;
-            flex-wrap: wrap;
-        }
-        
-        .nav-link {
-            display: inline-flex;
             align-items: center;
-            gap: 8px;
-            padding: 10px 20px;
+            justify-content: center;
+            gap: var(--space-sm);
+            padding: var(--space-md) var(--space-lg);
             background: var(--bg-overlay);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 25px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius-md);
             color: var(--text-primary);
             text-decoration: none;
-            font-weight: 500;
-            transition: var(--transition);
-            backdrop-filter: blur(5px);
-        }
-        
-        .nav-link:hover {
-            background: rgba(255, 255, 255, 0.2);
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-light);
-        }
-        
-        /* Grid Layout */
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
-            gap: 30px;
-            margin-bottom: 40px;
-        }
-        
-        /* Cards */
-        .card {
-            background: var(--bg-card);
-            padding: 35px;
-            border-radius: var(--border-radius);
-            box-shadow: var(--shadow-medium);
-            transition: var(--transition);
+            font-weight: 600;
+            transition: all var(--transition-base);
             backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .nav-btn span:first-child {
+            font-size: 1.5rem;
+        }
+
+        /* ==================== QUICK STATS ==================== */
+        .quick-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-lg);
+            margin-bottom: var(--space-2xl);
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            padding: var(--space-xl);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+            transition: all var(--transition-base);
             position: relative;
             overflow: hidden;
         }
-        
-        .card::before {
+
+        .stat-card::before {
             content: '';
             position: absolute;
             top: 0;
             left: 0;
             right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            height: 4px;
+            background: var(--primary-gradient);
             transform: scaleX(0);
-            transition: var(--transition);
+            transition: transform var(--transition-base);
         }
-        
-        .card:hover {
+
+        .stat-card:hover {
             transform: translateY(-8px) scale(1.02);
-            box-shadow: var(--shadow-heavy);
+            box-shadow: var(--shadow-2xl);
         }
-        
-        .card:hover::before {
+
+        .stat-card:hover::before {
             transform: scaleX(1);
         }
-        
-        .card h3 {
-            color: var(--text-primary);
-            margin-bottom: 25px;
-            font-size: 1.5rem;
-            font-weight: 700;
+
+        .stat-icon {
+            font-size: 3rem;
+            margin-bottom: var(--space-md);
+            display: block;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: block;
+            margin-bottom: var(--space-xs);
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ==================== CARDS GRID ==================== */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: var(--space-xl);
+            margin-bottom: var(--space-2xl);
+        }
+
+        .api-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            box-shadow: var(--shadow-lg);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all var(--transition-base);
+            position: relative;
+            overflow: hidden;
+            margin-bottom:10px
+        }
+
+        .api-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--primary-gradient);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform var(--transition-base);
+        }
+
+        .api-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-2xl), var(--shadow-glow);
+        }
+
+        .api-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card-header {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: var(--space-md);
+            margin-bottom: var(--space-xl);
         }
-        
+
         .card-icon {
-            font-size: 1.8rem;
-            padding: 8px;
-            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
-            border-radius: 12px;
+            width: 56px;
+            height: 56px;
+            background: var(--primary-gradient);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            flex-shrink: 0;
+            box-shadow: var(--shadow-md);
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        /* ==================== ENDPOINTS ==================== */
+        .endpoint {
+            background: rgba(102, 126, 234, 0.05);
+            padding: var(--space-md);
+            border-radius: var(--radius-sm);
+            margin-bottom: var(--space-md);
+            border-left: 4px solid var(--primary);
+            transition: all var(--transition-base);
+            cursor: pointer;
+        }
+
+        .endpoint:hover {
+            background: rgba(102, 126, 234, 0.1);
+            transform: translateX(8px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .endpoint-header {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            flex-wrap: wrap;
+        }
+
+        .method-badge {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            min-width: 40px;
-            height: 40px;
-        }
-        
-        /* Endpoints */
-        .endpoint {
-            background: rgba(248, 249, 250, 0.8);
-            padding: 16px;
-            border-radius: var(--border-radius-small);
-            margin-bottom: 15px;
-            border-left: 4px solid var(--primary-color);
-            transition: var(--transition);
-            backdrop-filter: blur(5px);
-        }
-        
-        .endpoint:hover {
-            background: rgba(248, 249, 250, 1);
-            transform: translateX(5px);
-            box-shadow: var(--shadow-light);
-        }
-        
-        .method {
-            font-weight: 700;
-            padding: 6px 12px;
+            padding: 4px 12px;
             border-radius: 6px;
-            font-size: 0.8rem;
-            margin-right: 12px;
-            display: inline-block;
-            min-width: 60px;
-            text-align: center;
+            font-weight: 800;
+            font-size: 0.75rem;
             font-family: 'SF Mono', 'Monaco', 'Consolas', monospace;
             letter-spacing: 0.5px;
+            min-width: 60px;
+            text-transform: uppercase;
         }
-        
-        .get { background: var(--success-color); color: white; }
-        .post { background: var(--error-color); color: white; }
-        .put { background: var(--warning-color); color: white; }
-        .patch { background: #9b59b6; color: white; }
-        .delete { background: #e67e22; color: white; }
-        
+
+        .method-get { background: linear-gradient(135deg, #11998e, #38ef7d); color: white; }
+        .method-post { background: linear-gradient(135deg, #f2994a, #f2c94c); color: white; }
+        .method-put { background: linear-gradient(135deg, #667eea, #764ba2); color: white; }
+        .method-patch { background: linear-gradient(135deg, #a8edea, #fed6e3); color: #333; }
+        .method-delete { background: linear-gradient(135deg, #ef4444, #f87171); color: white; }
+
         .endpoint-path {
             font-family: 'SF Mono', 'Monaco', 'Consolas', monospace;
-            color: var(--text-primary);
             font-weight: 600;
             font-size: 0.95rem;
-            background: rgba(103, 126, 234, 0.1);
-            padding: 2px 6px;
+            color: var(--primary);
+            background: rgba(102, 126, 234, 0.1);
+            padding: 4px 8px;
             border-radius: 4px;
         }
-        
+
         .endpoint-desc {
             color: var(--text-secondary);
             font-size: 0.9rem;
-            margin-top: 8px;
-            line-height: 1.4;
+            margin-top: var(--space-sm);
+            line-height: 1.5;
         }
-        
-        /* Features */
-        .feature {
-            display: flex;
-            align-items: center;
-            margin-bottom: 20px;
-            padding: 15px;
-            background: rgba(248, 249, 250, 0.5);
-            border-radius: var(--border-radius-small);
-            transition: var(--transition);
-            backdrop-filter: blur(5px);
-        }
-        
-        .feature:hover {
-            background: rgba(248, 249, 250, 0.8);
-            transform: translateX(5px);
-        }
-        
-        .feature-icon {
-            width: 45px;
-            height: 45px;
-            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            margin-right: 20px;
-            font-weight: 700;
-            font-size: 1.1rem;
-            flex-shrink: 0;
-        }
-        
-        .feature-text {
-            font-weight: 500;
-            color: var(--text-primary);
-        }
-        
-        /* Statistics Grid */
-        .stats-grid {
+
+        /* ==================== FEATURES ==================== */
+        .features-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-            margin: 30px 0;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--space-lg);
+            margin-top: var(--space-xl);
         }
-        
-        .stat-item {
-            text-align: center;
-            padding: 20px;
-            background: var(--bg-overlay);
-            border-radius: var(--border-radius-small);
-            backdrop-filter: blur(5px);
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-md);
+            padding: var(--space-lg);
+            background: rgba(102, 126, 234, 0.05);
+            border-radius: var(--radius-md);
+            transition: all var(--transition-base);
         }
-        
-        .stat-number {
-            font-size: 2rem;
+
+        .feature-item:hover {
+            background: rgba(102, 126, 234, 0.1);
+            transform: translateX(8px);
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--primary-gradient);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+            box-shadow: var(--shadow-md);
+        }
+
+        .feature-content h4 {
             font-weight: 700;
-            color: var(--primary-color);
-            display: block;
+            margin-bottom: var(--space-xs);
+            color: var(--text-primary);
         }
-        
-        .stat-label {
+
+        .feature-content p {
             color: var(--text-secondary);
             font-size: 0.9rem;
-            margin-top: 5px;
+            line-height: 1.6;
         }
-        
-        /* Footer */
+
+        /* ==================== FOOTER ==================== */
         .footer {
-            text-align: center;
             background: var(--bg-card);
-            padding: 40px 30px;
-            border-radius: var(--border-radius);
-            color: var(--text-secondary);
-            backdrop-filter: blur(10px);
-            box-shadow: var(--shadow-medium);
+            border-radius: var(--radius-xl);
+            padding: var(--space-2xl) var(--space-xl);
+            box-shadow: var(--shadow-2xl);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
         }
-        
+
         .footer h3 {
-            color: var(--text-primary);
-            margin-bottom: 25px;
-            font-size: 1.4rem;
+            font-size: 1.75rem;
+            font-weight: 800;
+            margin-bottom: var(--space-xl);
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
-        
-        .tech-stack {
+
+        .tech-grid {
             display: flex;
             justify-content: center;
-            gap: 15px;
-            margin: 25px 0;
+            gap: var(--space-md);
             flex-wrap: wrap;
+            margin-bottom: var(--space-2xl);
         }
-        
-        .tech-item {
-            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
-            color: white;
-            padding: 10px 18px;
-            border-radius: 25px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            transition: var(--transition);
-            box-shadow: var(--shadow-light);
-        }
-        
-        .tech-item:hover {
-            transform: translateY(-3px);
-            box-shadow: var(--shadow-medium);
-        }
-        
-        .github-link {
+
+        .tech-badge {
             display: inline-flex;
             align-items: center;
-            gap: 10px;
-            color: var(--primary-color);
+            gap: var(--space-xs);
+            padding: var(--space-sm) var(--space-lg);
+            background: var(--primary-gradient);
+            color: white;
+            border-radius: var(--radius-full);
+            font-weight: 700;
+            font-size: 0.85rem;
+            transition: all var(--transition-base);
+            box-shadow: var(--shadow-md);
+        }
+
+        .tech-badge:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .github-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-md);
+            padding: var(--space-lg) var(--space-2xl);
+            background: var(--primary-gradient);
+            color: white;
+            text-decoration: none;
+            border-radius: var(--radius-full);
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all var(--transition-base);
+            box-shadow: var(--shadow-xl);
+            margin: var(--space-xl) 0;
+        }
+
+        .github-cta:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: var(--shadow-2xl), var(--shadow-glow);
+        }
+
+        .footer-info {
+            margin-top: var(--space-2xl);
+            padding-top: var(--space-xl);
+            border-top: 1px solid rgba(102, 126, 234, 0.2);
+        }
+
+        .footer-info p {
+            color: var(--text-secondary);
+            margin-bottom: var(--space-sm);
+            font-size: 0.9rem;
+        }
+
+        .footer-info strong {
+            color: var(--text-primary);
+        }
+
+        .footer-info a {
+            color: var(--primary);
             text-decoration: none;
             font-weight: 600;
-            margin-top: 20px;
-            padding: 10px 20px;
-            border: 2px solid var(--primary-color);
-            border-radius: 25px;
-            transition: var(--transition);
+            transition: all var(--transition-fast);
         }
-        
-        .github-link:hover {
-            background: var(--primary-color);
-            color: white;
-            transform: translateY(-2px);
+
+        .footer-info a:hover {
+            text-decoration: underline;
         }
-        
-        /* Responsive Design */
+
+        /* ==================== RESPONSIVE DESIGN ==================== */
+        @media (max-width: 1024px) {
+            .cards-grid {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            }
+        }
+
         @media (max-width: 768px) {
             .container {
-                padding: 15px;
+                padding: var(--space-md);
             }
-            
+
             .header {
-                padding: 40px 20px;
+                padding: var(--space-xl) var(--space-lg);
             }
-            
-            .grid {
+
+            .quick-stats,
+            .cards-grid {
                 grid-template-columns: 1fr;
-                gap: 20px;
+                gap: var(--space-lg);
             }
-            
-            .card {
-                padding: 25px;
+
+            .nav-grid {
+                grid-template-columns: 1fr;
             }
-            
-            .nav-links {
-                gap: 10px;
-            }
-            
-            .nav-link {
-                padding: 8px 15px;
-                font-size: 0.9rem;
+
+            .api-card {
+                padding: var(--space-lg);
             }
         }
-        
+
         @media (max-width: 480px) {
-            .tech-stack {
-                gap: 8px;
+            .header h1 {
+                font-size: 1.75rem;
             }
-            
-            .tech-item {
-                padding: 8px 12px;
-                font-size: 0.8rem;
+
+            .stat-number {
+                font-size: 2rem;
             }
-            
-            .stats-grid {
-                grid-template-columns: repeat(2, 1fr);
+
+            .tech-grid {
+                gap: var(--space-sm);
+            }
+
+            .tech-badge {
+                padding: var(--space-xs) var(--space-md);
+                font-size: 0.75rem;
             }
         }
-        
-        /* Accessibility */
+
+        /* ==================== ACCESSIBILITY ==================== */
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after {
                 animation-duration: 0.01ms !important;
@@ -516,357 +734,512 @@ const hometemplate = () => {
                 scroll-behavior: auto !important;
             }
         }
-        
-        /* Print Styles */
-        @media print {
-            body {
-                background: white !important;
-                color: black !important;
-            }
-            
-            .header, .card, .footer {
-                background: white !important;
-                box-shadow: none !important;
-                border: 1px solid #ccc !important;
-            }
-            
-            .background-animation {
-                display: none !important;
-            }
+
+        /* ==================== UTILITIES ==================== */
+        .text-gradient {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .scroll-smooth {
+            scroll-behavior: smooth;
         }
     </style>
 </head>
-<body>
-    <div class="background-animation"></div>
-    
+<body class="scroll-smooth">
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="particles" id="particles"></div>
+    </div>
+
+    <!-- Main Container -->
     <div class="container">
-        <!-- Header Section -->
+        <!-- Header -->
         <header class="header">
-            <h1>🚀 Face Recognition Attendance System</h1>
+            <div class="header-badge">
+                <span>⚡</span>
+                <span>Next-Gen API</span>
+            </div>
+            
+            <h1>🎯 Face Recognition Attendance System</h1>
+            
             <p class="subtitle">
-                A cutting-edge attendance management system powered by AI facial recognition technology.
-                Secure, scalable, and modern API built with Node.js, Express, and MongoDB.
+                Revolutionary attendance management powered by cutting-edge AI facial recognition. 
+                Secure, scalable, and lightning-fast API built with modern technologies.
             </p>
             
-            <div class="status-badge">
+            <div class="status-indicator">
                 <div class="pulse-dot"></div>
-                <span>API Server Running</span>
+                <span class="status-text">Server Operational</span>
             </div>
-            
-            <nav class="nav-links">
-                <a href="/api" class="nav-link">
-                    📊 API Info
+
+            <div class="nav-grid">
+                <a href="/api" class="nav-btn">
+                    <span>📊</span>
+                    <span>API Info</span>
                 </a>
-                <a href="/health" class="nav-link">
-                    🔍 Health Check
+                <a href="/health" class="nav-btn">
+                    <span>🔍</span>
+                    <span>Health Check</span>
                 </a>
-                <a href="https://github.com/AAYUSH412/Face-Recognition-Attendance-System" class="nav-link" target="_blank">
-                    📖 Documentation
+                <a href="https://github.com/AAYUSH412/Face-Recognition-Attendance-System" class="nav-btn" target="_blank">
+                    <span>📖</span>
+                    <span>Documentation</span>
                 </a>
-            </nav>
+            </div>
         </header>
-        
-        <!-- Statistics Section -->
-        <div class="card">
-            <h3><span class="card-icon">📈</span>System Statistics</h3>
-            <div class="stats-grid">
-                <div class="stat-item">
-                    <span class="stat-number">6</span>
-                    <div class="stat-label">API Modules</div>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-number">30+</span>
-                    <div class="stat-label">Endpoints</div>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-number">JWT</span>
-                    <div class="stat-label">Authentication</div>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-number">AI</span>
-                    <div class="stat-label">Powered</div>
-                </div>
+
+        <!-- Quick Stats -->
+        <div class="quick-stats">
+            <div class="stat-card">
+                <span class="stat-icon">🚀</span>
+                <span class="stat-number">40+</span>
+                <span class="stat-label">API Endpoints</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-icon">🔐</span>
+                <span class="stat-number">JWT</span>
+                <span class="stat-label">Auth Security</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-icon">🤖</span>
+                <span class="stat-number">AI</span>
+                <span class="stat-label">Face Recognition</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-icon">⚡</span>
+                <span class="stat-number">99.9%</span>
+                <span class="stat-label">Uptime</span>
             </div>
         </div>
-        
-        <!-- API Endpoints Grid -->
-        <div class="grid">
-            <!-- Authentication Endpoints -->
-            <div class="card">
-                <h3><span class="card-icon">🔐</span>Authentication</h3>
-                <div class="endpoint">
-                    <span class="method post">POST</span>
-                    <span class="endpoint-path">/api/auth/register</span>
-                    <div class="endpoint-desc">Register new user with email verification and face data setup</div>
+
+        <!-- API Endpoints Cards -->
+        <div class="cards-grid">
+            <!-- Authentication -->
+            <div class="api-card">
+                <div class="card-header">
+                    <div class="card-icon">🔐</div>
+                    <h2 class="card-title">Authentication</h2>
                 </div>
+                
                 <div class="endpoint">
-                    <span class="method post">POST</span>
-                    <span class="endpoint-path">/api/auth/login</span>
-                    <div class="endpoint-desc">Authenticate user credentials and return JWT access token</div>
+                    <div class="endpoint-header">
+                        <span class="method-badge method-post">POST</span>
+                        <span class="endpoint-path">/api/auth/register</span>
+                    </div>
+                    <p class="endpoint-desc">Register new user with email & face data</p>
                 </div>
+                
                 <div class="endpoint">
-                    <span class="method get">GET</span>
-                    <span class="endpoint-path">/api/auth/me</span>
-                    <div class="endpoint-desc">Get current authenticated user profile and permissions</div>
+                    <div class="endpoint-header">
+                        <span class="method-badge method-post">POST</span>
+                        <span class="endpoint-path">/api/auth/login</span>
+                    </div>
+                    <p class="endpoint-desc">Authenticate & receive JWT token</p>
                 </div>
+                
                 <div class="endpoint">
-                    <span class="method post">POST</span>
-                    <span class="endpoint-path">/api/auth/refresh</span>
-                    <div class="endpoint-desc">Refresh expired JWT token with new access token</div>
+                    <div class="endpoint-header">
+                        <span class="method-badge method-get">GET</span>
+                        <span class="endpoint-path">/api/auth/me</span>
+                    </div>
+                    <p class="endpoint-desc">Get current user profile</p>
+                </div>
+                
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method-badge method-post">POST</span>
+                        <span class="endpoint-path">/api/auth/refresh</span>
+                    </div>
+                    <p class="endpoint-desc">Refresh authentication token</p>
                 </div>
             </div>
-            
+
             <!-- User Management -->
-            <div class="card">
-                <h3><span class="card-icon">👥</span>User Management</h3>
-                <div class="endpoint">
-                    <span class="method get">GET</span>
-                    <span class="endpoint-path">/api/users</span>
-                    <div class="endpoint-desc">Retrieve all users with pagination and filtering (Admin only)</div>
+            <div class="api-card">
+                <div class="card-header">
+                    <div class="card-icon">👥</div>
+                    <h2 class="card-title">User Management</h2>
                 </div>
+                
                 <div class="endpoint">
-                    <span class="method get">GET</span>
-                    <span class="endpoint-path">/api/users/stats</span>
-                    <div class="endpoint-desc">Get comprehensive user statistics and analytics</div>
+                    <div class="endpoint-header">
+                        <span class="method-badge method-get">GET</span>
+                        <span class="endpoint-path">/api/users</span>
+                    </div>
+                    <p class="endpoint-desc">List all users with filters & pagination</p>
                 </div>
+                
                 <div class="endpoint">
-                    <span class="method post">POST</span>
-                    <span class="endpoint-path">/api/users/bulk-delete</span>
-                    <div class="endpoint-desc">Bulk delete multiple users (Admin only)</div>
+                    <div class="endpoint-header">
+                        <span class="method-badge method-get">GET</span>
+                        <span class="endpoint-path">/api/users/:id</span>
+                    </div>
+                    <p class="endpoint-desc">Get specific user details</p>
                 </div>
+                
                 <div class="endpoint">
-                    <span class="method get">GET</span>
-                    <span class="endpoint-path">/api/users/export</span>
-                    <div class="endpoint-desc">Export user data in CSV format with custom filters</div>
+                    <div class="endpoint-header">
+                        <span class="method-badge method-put">PUT</span>
+                        <span class="endpoint-path">/api/users/:id</span>
+                    </div>
+                    <p class="endpoint-desc">Update user information</p>
                 </div>
+                
                 <div class="endpoint">
-                    <span class="method post">POST</span>
-                    <span class="endpoint-path">/api/users/:id/face-data</span>
-                    <div class="endpoint-desc">Upload and store face recognition training data</div>
+                    <div class="endpoint-header">
+                        <span class="method-badge method-post">POST</span>
+                        <span class="endpoint-path">/api/users/:id/face</span>
+                    </div>
+                    <p class="endpoint-desc">Upload face recognition data</p>
+                </div>
+                
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method-badge method-get">GET</span>
+                        <span class="endpoint-path">/api/users/export</span>
+                    </div>
+                    <p class="endpoint-desc">Export users data (CSV/Excel)</p>
                 </div>
             </div>
-            
-            <!-- Event Management -->
-            <div class="card">
-                <h3><span class="card-icon">📅</span>Event Management</h3>
-                <div class="endpoint">
-                    <span class="method get">GET</span>
-                    <span class="endpoint-path">/api/events</span>
-                    <div class="endpoint-desc">Get all events with advanced filtering and search options</div>
+
+            <!-- Attendance -->
+            <div class="api-card">
+                <div class="card-header">
+                    <div class="card-icon">📊</div>
+                    <h2 class="card-title">Attendance</h2>
                 </div>
+                
                 <div class="endpoint">
-                    <span class="method post">POST</span>
-                    <span class="endpoint-path">/api/events</span>
-                    <div class="endpoint-desc">Create new event with QR code generation</div>
+                    <div class="endpoint-header">
+                        <span class="method-badge method-get">GET</span>
+                        <span class="endpoint-path">/api/attendance</span>
+                    </div>
+                    <p class="endpoint-desc">Get attendance records with filters</p>
                 </div>
+                
                 <div class="endpoint">
-                    <span class="method get">GET</span>
-                    <span class="endpoint-path">/api/events/:id/qr</span>
-                    <div class="endpoint-desc">Generate secure QR code for event attendance</div>
+                    <div class="endpoint-header">
+                        <span class="method-badge method-post">POST</span>
+                        <span class="endpoint-path">/api/attendance/mark</span>
+                    </div>
+                    <p class="endpoint-desc">Mark attendance via face/QR</p>
                 </div>
+                
                 <div class="endpoint">
-                    <span class="method post">POST</span>
-                    <span class="endpoint-path">/api/events/:id/attendance</span>
-                    <div class="endpoint-desc">Mark attendance via QR scan or face recognition</div>
+                    <div class="endpoint-header">
+                        <span class="method-badge method-get">GET</span>
+                        <span class="endpoint-path">/api/attendance/stats</span>
+                    </div>
+                    <p class="endpoint-desc">Get analytics & statistics</p>
                 </div>
+                
                 <div class="endpoint">
-                    <span class="method get">GET</span>
-                    <span class="endpoint-path">/api/events/:id/attendees</span>
-                    <div class="endpoint-desc">Get detailed attendee list with check-in times</div>
+                    <div class="endpoint-header">
+                        <span class="method-badge method-get">GET</span>
+                        <span class="endpoint-path">/api/attendance/export</span>
+                    </div>
+                    <p class="endpoint-desc">Export attendance reports</p>
                 </div>
             </div>
-            
-            <!-- Attendance Tracking -->
-            <div class="card">
-                <h3><span class="card-icon">📊</span>Attendance Tracking</h3>
-                <div class="endpoint">
-                    <span class="method get">GET</span>
-                    <span class="endpoint-path">/api/attendance</span>
-                    <div class="endpoint-desc">Get attendance records with date range and user filters</div>
+
+            <!-- Events -->
+            <div class="api-card">
+                <div class="card-header">
+                    <div class="card-icon">📅</div>
+                    <h2 class="card-title">Events</h2>
                 </div>
+                
                 <div class="endpoint">
-                    <span class="method post">POST</span>
-                    <span class="endpoint-path">/api/attendance/mark</span>
-                    <div class="endpoint-desc">Mark attendance with face recognition or manual entry</div>
+                    <div class="endpoint-header">
+                        <span class="method-badge method-get">GET</span>
+                        <span class="endpoint-path">/api/events</span>
+                    </div>
+                    <p class="endpoint-desc">List all events with filters</p>
                 </div>
+                
                 <div class="endpoint">
-                    <span class="method get">GET</span>
-                    <span class="endpoint-path">/api/attendance/export</span>
-                    <div class="endpoint-desc">Export attendance data in multiple formats (CSV, Excel)</div>
+                    <div class="endpoint-header">
+                        <span class="method-badge method-post">POST</span>
+                        <span class="endpoint-path">/api/events</span>
+                    </div>
+                    <p class="endpoint-desc">Create new event with QR code</p>
                 </div>
+                
                 <div class="endpoint">
-                    <span class="method get">GET</span>
-                    <span class="endpoint-path">/api/attendance/stats</span>
-                    <div class="endpoint-desc">Get detailed attendance analytics and trends</div>
+                    <div class="endpoint-header">
+                        <span class="method-badge method-get">GET</span>
+                        <span class="endpoint-path">/api/events/:id</span>
+                    </div>
+                    <p class="endpoint-desc">Get event details</p>
                 </div>
+                
                 <div class="endpoint">
-                    <span class="method post">POST</span>
-                    <span class="endpoint-path">/api/attendance/bulk-verify</span>
-                    <div class="endpoint-desc">Bulk verify attendance records (Admin only)</div>
+                    <div class="endpoint-header">
+                        <span class="method-badge method-get">GET</span>
+                        <span class="endpoint-path">/api/events/:id/attendees</span>
+                    </div>
+                    <p class="endpoint-desc">View event attendees list</p>
+                </div>
+                
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method-badge method-post">POST</span>
+                        <span class="endpoint-path">/api/events/:id/regenerate-qr</span>
+                    </div>
+                    <p class="endpoint-desc">Regenerate event QR code</p>
                 </div>
             </div>
-            
-            <!-- Department Management -->
-            <div class="card">
-                <h3><span class="card-icon">🏢</span>Department Management</h3>
-                <div class="endpoint">
-                    <span class="method get">GET</span>
-                    <span class="endpoint-path">/api/departments</span>
-                    <div class="endpoint-desc">Get all departments with head information</div>
+
+            <!-- Departments -->
+            <div class="api-card">
+                <div class="card-header">
+                    <div class="card-icon">🏢</div>
+                    <h2 class="card-title">Departments</h2>
                 </div>
+                
                 <div class="endpoint">
-                    <span class="method post">POST</span>
-                    <span class="endpoint-path">/api/departments</span>
-                    <div class="endpoint-desc">Create new department with validation</div>
+                    <div class="endpoint-header">
+                        <span class="method-badge method-get">GET</span>
+                        <span class="endpoint-path">/api/departments</span>
+                    </div>
+                    <p class="endpoint-desc">List all departments</p>
                 </div>
+                
                 <div class="endpoint">
-                    <span class="method get">GET</span>
-                    <span class="endpoint-path">/api/departments/:id/users</span>
-                    <div class="endpoint-desc">Get all users belonging to specific department</div>
+                    <div class="endpoint-header">
+                        <span class="method-badge method-post">POST</span>
+                        <span class="endpoint-path">/api/departments</span>
+                    </div>
+                    <p class="endpoint-desc">Create new department</p>
                 </div>
+                
                 <div class="endpoint">
-                    <span class="method get">GET</span>
-                    <span class="endpoint-path">/api/departments/:id/stats</span>
-                    <div class="endpoint-desc">Get department-wise attendance statistics</div>
+                    <div class="endpoint-header">
+                        <span class="method-badge method-get">GET</span>
+                        <span class="endpoint-path">/api/departments/:id/users</span>
+                    </div>
+                    <p class="endpoint-desc">Get department members</p>
                 </div>
+                
                 <div class="endpoint">
-                    <span class="method get">GET</span>
-                    <span class="endpoint-path">/api/departments/export</span>
-                    <div class="endpoint-desc">Export department data with user counts</div>
+                    <div class="endpoint-header">
+                        <span class="method-badge method-get">GET</span>
+                        <span class="endpoint-path">/api/departments/:id/stats</span>
+                    </div>
+                    <p class="endpoint-desc">Department statistics</p>
                 </div>
             </div>
-            
-            <!-- System Features -->
-            <div class="card">
-                <h3><span class="card-icon">🚀</span>Advanced Features</h3>
-                <div class="feature">
-                    <div class="feature-icon">🎯</div>
-                    <div class="feature-text">AI-Powered Face Recognition with TensorFlow.js</div>
+
+            <!-- Settings -->
+            <div class="api-card">
+                <div class="card-header">
+                    <div class="card-icon">⚙️</div>
+                    <h2 class="card-title">Settings</h2>
                 </div>
-                <div class="feature">
-                    <div class="feature-icon">📱</div>
-                    <div class="feature-text">QR Code Based Attendance with JWT Security</div>
+                
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method-badge method-get">GET</span>
+                        <span class="endpoint-path">/api/settings/attendance</span>
+                    </div>
+                    <p class="endpoint-desc">Get attendance settings</p>
                 </div>
-                <div class="feature">
-                    <div class="feature-icon">🔒</div>
-                    <div class="feature-text">Enterprise-Grade JWT Authentication</div>
+                
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method-badge method-put">PUT</span>
+                        <span class="endpoint-path">/api/settings/attendance</span>
+                    </div>
+                    <p class="endpoint-desc">Update attendance configuration</p>
                 </div>
-                <div class="feature">
-                    <div class="feature-icon">👨‍💼</div>
-                    <div class="feature-text">Role-Based Access Control (RBAC)</div>
-                </div>
-                <div class="feature">
-                    <div class="feature-icon">📈</div>
-                    <div class="feature-text">Real-Time Analytics & Reporting Dashboard</div>
-                </div>
-                <div class="feature">
-                    <div class="feature-icon">☁️</div>
-                    <div class="feature-text">ImageKit Cloud Storage Integration</div>
-                </div>
-                <div class="feature">
-                    <div class="feature-icon">📄</div>
-                    <div class="feature-text">Multiple Export Formats (CSV, Excel, PDF)</div>
-                </div>
-                <div class="feature">
-                    <div class="feature-icon">⚡</div>
-                    <div class="feature-text">High-Performance Bulk Operations</div>
+                
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method-badge method-get">GET</span>
+                        <span class="endpoint-path">/health</span>
+                    </div>
+                    <p class="endpoint-desc">System health check</p>
                 </div>
             </div>
         </div>
-        
+
+        <!-- Features Section -->
+        <div class="api-card">
+            <div class="card-header">
+                <div class="card-icon">✨</div>
+                <h2 class="card-title">Key Features</h2>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">🤖</div>
+                    <div class="feature-content">
+                        <h4>AI Face Recognition</h4>
+                        <p>Advanced facial recognition powered by TensorFlow.js with 99%+ accuracy</p>
+                    </div>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">📱</div>
+                    <div class="feature-content">
+                        <h4>QR Code System</h4>
+                        <p>Secure QR-based attendance with JWT encryption & time-limited codes</p>
+                    </div>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">🔐</div>
+                    <div class="feature-content">
+                        <h4>JWT Security</h4>
+                        <p>Enterprise-grade authentication with refresh tokens & role-based access</p>
+                    </div>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">📊</div>
+                    <div class="feature-content">
+                        <h4>Real-time Analytics</h4>
+                        <p>Comprehensive dashboards with attendance trends & insights</p>
+                    </div>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">☁️</div>
+                    <div class="feature-content">
+                        <h4>Cloud Storage</h4>
+                        <p>ImageKit integration for secure face data storage & fast delivery</p>
+                    </div>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">⚡</div>
+                    <div class="feature-content">
+                        <h4>Bulk Operations</h4>
+                        <p>High-performance batch processing for large-scale operations</p>
+                    </div>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">📄</div>
+                    <div class="feature-content">
+                        <h4>Multi-format Export</h4>
+                        <p>Export data in CSV, Excel, PDF with customizable templates</p>
+                    </div>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">🎯</div>
+                    <div class="feature-content">
+                        <h4>Smart Configuration</h4>
+                        <p>Flexible attendance time settings with grace periods & auto-tracking</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <!-- Footer -->
         <footer class="footer">
             <h3>🛠️ Built with Modern Technologies</h3>
-            <div class="tech-stack">
-                <span class="tech-item">Node.js v18+</span>
-                <span class="tech-item">Express.js</span>
-                <span class="tech-item">MongoDB 7.0+</span>
-                <span class="tech-item">Mongoose ODM</span>
-                <span class="tech-item">JWT Auth</span>
-                <span class="tech-item">ImageKit</span>
-                <span class="tech-item">TensorFlow.js</span>
-                <span class="tech-item">React 19</span>
-                <span class="tech-item">Vite</span>
-                <span class="tech-item">TailwindCSS</span>
-                <span class="tech-item">Docker</span>
+            
+            <div class="tech-grid">
+                <span class="tech-badge">⚡ Node.js 18+</span>
+                <span class="tech-badge">🚂 Express.js</span>
+                <span class="tech-badge">🍃 MongoDB 7</span>
+                <span class="tech-badge">🔐 JWT Auth</span>
+                <span class="tech-badge">🤖 TensorFlow.js</span>
+                <span class="tech-badge">☁️ ImageKit</span>
+                <span class="tech-badge">⚛️ React 19</span>
+                <span class="tech-badge">⚡ Vite</span>
+                <span class="tech-badge">🎨 TailwindCSS</span>
+                <span class="tech-badge">🐳 Docker</span>
             </div>
             
-            <a href="https://github.com/AAYUSH412/Face-Recognition-Attendance-System" class="github-link" target="_blank">
+            <a href="https://github.com/AAYUSH412/Face-Recognition-Attendance-System" class="github-cta" target="_blank">
                 <span>🐙</span>
                 <span>View on GitHub</span>
+                <span>→</span>
             </a>
             
-            <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);">
-                <p style="font-size: 0.95rem; margin-bottom: 10px;">
-                    <strong>Face Recognition Attendance System API v1.0.0</strong>
-                </p>
-                <p style="font-size: 0.9rem; margin-bottom: 8px;">
+            <div class="footer-info">
+                <p><strong>Face Recognition Attendance System API</strong> v2.0.0</p>
+                <p>
                     Created with ❤️ by <strong>Aayush Vaghela</strong> • 
-                    <a href="https://github.com/AAYUSH412" style="color: var(--primary-color); text-decoration: none;">@AAYUSH412</a>
+                    <a href="https://github.com/AAYUSH412" target="_blank">@AAYUSH412</a>
                 </p>
-                <p style="font-size: 0.85rem; color: var(--text-light);">
-                    Server Time: ${serverTime} • 
-                    Status: <span style="color: var(--success-color); font-weight: 600;">Operational ✅</span>
+                <p style="margin-top: 16px;">
+                    🌐 Server Time: ${serverTime} • 
+                    <span class="text-gradient">Status: Operational ✅</span>
                 </p>
-                <p style="font-size: 0.8rem; color: var(--text-light); margin-top: 15px;">
-                    © ${currentYear} Face Recognition Attendance System. Licensed under MIT License.
+                <p style="margin-top: 12px; font-size: 0.85rem; color: var(--text-light);">
+                    © ${currentYear} Face Recognition Attendance System. Licensed under MIT.
                 </p>
             </div>
         </footer>
     </div>
-    
+
     <script>
-        // Simple analytics and interaction tracking
-        document.addEventListener('DOMContentLoaded', function() {
-            // Track page load time
-            const loadTime = performance.now();
-            console.log('🚀 Page loaded in', Math.round(loadTime), 'ms');
+        // Create floating particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 20;
             
-            // Add click tracking for endpoints
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.width = Math.random() * 4 + 2 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = Math.random() * 10 + 10 + 's';
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            
+            // Add click tracking
             document.querySelectorAll('.endpoint').forEach(endpoint => {
                 endpoint.addEventListener('click', function() {
-                    const method = this.querySelector('.method').textContent;
+                    const method = this.querySelector('.method-badge').textContent;
                     const path = this.querySelector('.endpoint-path').textContent;
-                    console.log('📊 Endpoint clicked:', method, path);
+                    console.log('📊 Endpoint:', method, path);
                 });
             });
             
-            // Add hover effects for cards
-            document.querySelectorAll('.card').forEach(card => {
-                card.addEventListener('mouseenter', function() {
-                    this.style.transform = 'translateY(-8px) scale(1.02)';
-                });
-                
-                card.addEventListener('mouseleave', function() {
-                    this.style.transform = 'translateY(0) scale(1)';
+            // Smooth scroll for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
                 });
             });
             
-            // Update server time every minute
-            setInterval(function() {
-                const timeElement = document.querySelector('footer p:last-child');
-                if (timeElement) {
-                    const now = new Date().toLocaleString('en-US', {
-                        timeZone: 'UTC',
-                        hour: '2-digit',
-                        minute: '2-digit',
-                        second: '2-digit'
-                    });
-                    timeElement.innerHTML = timeElement.innerHTML.replace(/\\d{1,2}:\\d{2}:\\d{2}/, now);
-                }
-            }, 60000);
+            // Log page load performance
+            const loadTime = performance.now();
+            console.log('🚀 Page loaded in', Math.round(loadTime), 'ms');
+            console.log('✨ Face Recognition Attendance System API v2.0.0');
+            console.log('👨‍💻 Created by Aayush Vaghela (@AAYUSH412)');
         });
         
-        // Service Worker registration for offline support (if available)
+        // Service Worker registration
         if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('/sw.js').catch(function() {
-                // Silently fail if service worker is not available
+            navigator.serviceWorker.register('/sw.js').then(() => {
+                console.log('✅ Service Worker registered');
+            }).catch(() => {
+                // Silently fail
             });
         }
     </script>
 </body>
-</html>
-  `;
+</html>`;
 };
 
 export default hometemplate;

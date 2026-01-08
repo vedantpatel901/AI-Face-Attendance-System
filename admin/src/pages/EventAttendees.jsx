@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect } from 'react'
 import { Link, useParams, useNavigate } from 'react-router-dom'
 import axios from 'axios'
 import toast from 'react-hot-toast'
@@ -21,15 +21,7 @@ const EventAttendees = () => {
   const [addingAttendee, setAddingAttendee] = useState(false)
   const [filteredAttendees, setFilteredAttendees] = useState([])
 
-  useEffect(() => {
-    fetchEventData()
-  }, [fetchEventData])
-
-  useEffect(() => {
-    filterAttendees()
-  }, [filterAttendees])
-
-  const fetchEventData = useCallback(async () => {
+  const fetchEventData = async () => {
     setLoading(true)
     try {
       // Fetch event details
@@ -52,9 +44,13 @@ const EventAttendees = () => {
     } finally {
       setLoading(false)
     }
-  }, [id, navigate])
+  }
 
-  const filterAttendees = useCallback(() => {
+  useEffect(() => {
+    fetchEventData()
+  }, [id])
+
+  const filterAttendees = () => {
     if (!searchTerm.trim()) {
       setFilteredAttendees(attendees)
       return
@@ -73,6 +69,10 @@ const EventAttendees = () => {
     })
     
     setFilteredAttendees(filtered)
+  }
+
+  useEffect(() => {
+    filterAttendees()
   }, [searchTerm, attendees])
 
   const handleManualCheckIn = async () => {

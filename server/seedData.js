@@ -8,6 +8,7 @@ import Department from './models/Department.js';
 import Event from './models/Event.js';
 import Attendance from './models/Attendance.js';
 import EventAttendance from './models/EventAttendance.js';
+import AttendanceSettings from './models/AttendanceSettings.js';
 
 dotenv.config({ path: '.env.local' });
 
@@ -96,6 +97,7 @@ const clearData = async () => {
     await Event.deleteMany({});
     await Attendance.deleteMany({});
     await EventAttendance.deleteMany({});
+    await AttendanceSettings.deleteMany({});
     console.log('🗑️  Existing data cleared');
   } catch (error) {
     console.error('❌ Error clearing data:', error);
@@ -278,12 +280,10 @@ const seedEvents = async (departmentIds, userIds) => {
         eligibleDepartments,
         eligibleUsers,
         qrCodeData: {
-          value: `event_${Date.now()}_${i}`,
+          value: `event_${Date.now()}_${i}_${Math.random().toString(36).substr(2, 9)}`,
           expiresAt: new Date(endDate.getTime() + 24 * 60 * 60 * 1000), // Expires 1 day after event
           isActive: Math.random() > 0.3
         },
-        maxAttendees: Math.floor(Math.random() * 200) + 50, // 50-250 attendees
-        registrationDeadline: new Date(startDate.getTime() - 2 * 24 * 60 * 60 * 1000), // 2 days before event
         isActive: Math.random() > 0.1 // 90% active events
       });
     }
@@ -414,6 +414,29 @@ const seedEventAttendance = async (eventIds, userIds) => {
   }
 };
 
+// Seed attendance settings
+const seedAttendanceSettings = async () => {
+  try {
+    const settings = new AttendanceSettings({
+      organization: 'default',
+      defaultAttendanceTime: '09:00',
+      lateThresholdMinutes: 15,
+      enableLateTracking: true,
+      enableAbsenceTracking: true,
+      autoMarkAbsent: false,
+      autoMarkAbsentAfterMinutes: 60,
+      workingDays: [1, 2, 3, 4, 5] // Monday to Friday
+    });
+    
+    await settings.save();
+    console.log(`✅ Created default attendance settings`);
+    return settings;
+  } catch (error) {
+    console.error('❌ Error seeding attendance settings:', error);
+    return null;
+  }
+};
+
 // Main seeding function
 const seedDatabase = async () => {
   try {
@@ -435,6 +458,7 @@ const seedDatabase = async () => {
 
     await seedAttendance(userIds);
     await seedEventAttendance(eventIds, userIds);
+    await seedAttendanceSettings();
 
     console.log('\n🎉 Database seeding completed successfully!');
     console.log('\n📋 Summary:');
@@ -443,6 +467,7 @@ const seedDatabase = async () => {
     console.log(`   • Events: ${createdEvents.length}`);
     console.log(`   • Attendance Records: ${await Attendance.countDocuments()}`);
     console.log(`   • Event Attendance Records: ${await EventAttendance.countDocuments()}`);
+    console.log(`   • Attendance Settings: ✅ Created`);
 
     console.log('\n🔐 Hardcoded Login Credentials:');
     console.log('==========================================');
