@@ -44,6 +44,8 @@ const corsOptions = {
     'http://localhost:3000',
     'http://localhost:5173',
     'http://localhost:5174',
+    'https://face-recognition-attendance-system-flame.vercel.app',
+    'https://face-recognition-attendance-system-pi.vercel.app',
     process.env.FRONTEND_URL,
     process.env.ADMIN_URL
   ].filter(Boolean),
