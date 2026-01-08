@@ -25,7 +25,7 @@ cd server && npm run seed
 ```
 
 ### 4. Test Login
-- **Admin**: akash.kumar1@student.edu / password123
+Use the test accounts created by the seeder (credentials will be shown in console output)
 
 ---
 

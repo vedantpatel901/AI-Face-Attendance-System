@@ -4,8 +4,20 @@
 
 ### Prerequisites
 1. Make sure MongoDB is running
-2. Your `.env.local` file is configured with the correct MongoDB URI
+2. Your `.env.local` file is configured with:
+   - Correct MongoDB URI
+   - Seeding passwords (SEED_ADMIN_PASSWORD, SEED_FACULTY_PASSWORD, SEED_STUDENT_PASSWORD, SEED_DEFAULT_PASSWORD)
 3. Server dependencies are installed (`npm install`)
+
+**Important:** Set strong passwords in your `.env.local` file:
+```env
+SEED_ADMIN_PASSWORD=your_secure_admin_password
+SEED_FACULTY_PASSWORD=your_secure_faculty_password
+SEED_STUDENT_PASSWORD=your_secure_student_password
+SEED_DEFAULT_PASSWORD=your_secure_default_password
+```
+
+If these environment variables are not set, the system will use default fallback passwords.
 
 ### Running the Data Seeder
 
@@ -62,28 +74,21 @@ The seeder will generate:
 - Working days: Monday to Friday
 - Configurable tracking options
 
-### Default Login Credentials
+### Test Accounts
 
-#### 🔐 **Hardcoded Accounts (Always Available)**
+#### 🔐 **Seeded Accounts**
 
-**👑 Admin Account:**
-- Email: `admin@college.edu`
-- Password: `admin123`
-- Registration ID: `ADMIN123`
+The seeder creates test accounts with the following roles:
+- **1 Admin account** with full system access
+- **1 Faculty account** with instructor privileges  
+- **1 Student account** with basic access
+- **Additional users** for testing
 
-**👨‍🏫 Faculty Account:**
-- Email: `facultyfacerecognition@gmail.com`
-- Password: `facultyface123`
-- Registration ID: `FAC001`
-
-**👨‍🎓 Student Account:**
-- Email: `facerecognition@gmail.com`
-- Password: `facestudent123`
-- Registration ID: `STU0001`
-
-**Other Generated Users:**
-- Password: `password123`
-- Check console output for specific email addresses
+**Security Note:** 
+- Credentials are generated during seeding
+- Store passwords securely in your password manager
+- Change all default passwords before deploying to production
+- Never commit credentials to version control
 
 ### Testing Your API
 

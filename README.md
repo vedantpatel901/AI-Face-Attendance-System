@@ -211,10 +211,8 @@ After starting the server, seed the database with test data:
 cd server && npm run seed
 ```
 
-**Hardcoded Login Credentials:**
-- 👑 **Admin**: admin@college.edu | admin123
-- 👨‍🏫 **Faculty**: facultyfacerecognition@gmail.com | facultyface123  
-- 👨‍🎓 **Student**: facerecognition@gmail.com | facestudent123
+**Test Accounts:**
+After seeding, use the accounts created by the seeder. Check the console output for credentials or refer to your secure password manager.
 
 **Sample Data Created:**
 - 8 Departments (CS, IT, ECE, ME, CE, EE, MATH, PHY)
@@ -473,11 +471,8 @@ After deployment, you'll have:
 - ✅ Admin URL: `https://your-admin.vercel.app`
 - ✅ API URL: `https://your-api.onrender.com`
 
-**Test with default credentials:**
-```
-Admin: admin@college.edu / admin123
-Student: facerecognition@gmail.com / facestudent123
-```
+**Testing:**
+Use the test accounts created during database seeding. Run `npm run seed` in the server directory and note the credentials from console output.
 
 ---
 

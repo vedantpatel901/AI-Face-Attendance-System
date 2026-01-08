@@ -121,12 +121,13 @@ const seedUsers = async (departmentIds) => {
   try {
     const users = [];
     const salt = await bcrypt.genSalt(10);
-    const hashedPassword = await bcrypt.hash('password123', salt);
     
-    // Hardcoded passwords for specific users
-    const studentPassword = await bcrypt.hash('facestudent123', salt);
-    const facultyPassword = await bcrypt.hash('facultyface123', salt);
-    const adminPassword = await bcrypt.hash('admin123', salt);
+    // Load passwords from environment variables (more secure for production)
+    const defaultPassword = process.env.SEED_DEFAULT_PASSWORD || 'ChangeMe123!';
+    const adminPassword = await bcrypt.hash(process.env.SEED_ADMIN_PASSWORD || defaultPassword, salt);
+    const facultyPassword = await bcrypt.hash(process.env.SEED_FACULTY_PASSWORD || defaultPassword, salt);
+    const studentPassword = await bcrypt.hash(process.env.SEED_STUDENT_PASSWORD || defaultPassword, salt);
+    const hashedPassword = await bcrypt.hash(defaultPassword, salt);
     
     let userIndex = 1;
 
@@ -469,27 +470,14 @@ const seedDatabase = async () => {
     console.log(`   • Event Attendance Records: ${await EventAttendance.countDocuments()}`);
     console.log(`   • Attendance Settings: ✅ Created`);
 
-    console.log('\n🔐 Hardcoded Login Credentials:');
+    console.log('\n🔐 Test Account Credentials:');
     console.log('==========================================');
-    console.log('👑 ADMIN LOGIN:');
-    console.log('   Email: admin@college.edu');
-    console.log('   Password: admin123');
-    console.log('   Registration ID: ADMIN123');
-    
-    console.log('\n👨‍🏫 FACULTY LOGIN:');
-    console.log('   Email: facultyfacerecognition@gmail.com');
-    console.log('   Password: facultyface123');
-    console.log('   Registration ID: FAC001');
-    
-    console.log('\n�‍🎓 STUDENT LOGIN:');
-    console.log('   Email: facerecognition@gmail.com');
-    console.log('   Password: facestudent123');
-    console.log('   Registration ID: STU0001');
+    console.log('✅ Admin, Faculty, and Student accounts created');
+    console.log('📧 Check your secure password manager for credentials');
+    console.log('🔒 For security, passwords are not displayed here');
     console.log('==========================================');
 
-    console.log('\n🔐 Default Login Credentials for other users:');
-    console.log('   Email: Any generated email (check console output)');
-    console.log('   Password: password123');
+    console.log('\n💡 Note: Store credentials securely and change default passwords in production');
 
   } catch (error) {
     console.error('❌ Error seeding database:', error);

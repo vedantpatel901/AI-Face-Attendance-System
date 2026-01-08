@@ -195,10 +195,10 @@ curl https://your-api.onrender.com/health
 
 ### Test Database Connection:
 ```bash
-# Login test
+# Login test (use your seeded credentials)
 curl -X POST https://your-api.onrender.com/api/auth/login \
   -H "Content-Type: application/json" \
-  -d '{"email":"admin@college.edu","password":"admin123"}'
+  -d '{"email":"your-test-email","password":"your-test-password"}'
 
 # Should return: JWT token and user data
 ```
