@@ -47,22 +47,5 @@
         }
       ]
     }
-  ],
-  "env": {
-    "VITE_API_URL": "@vite_api_url",
-    "VITE_APP_NAME": "Face Recognition Admin Panel",
-    "VITE_IMAGEKIT_PUBLIC_KEY": "@vite_imagekit_public_key",
-    "VITE_IMAGEKIT_URL_ENDPOINT": "@vite_imagekit_url_endpoint"
-  },
-  "build": {
-    "env": {
-      "NODE_ENV": "production"
-    }
-  },
-  "functions": {
-    "api/**/*.js": {
-      "memory": 1024,
-      "maxDuration": 10
-    }
-  }
+  ]
 }
