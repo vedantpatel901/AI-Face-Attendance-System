@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
 import bcrypt from 'bcryptjs';
-import dotenv from 'dotenv';
+import './utils/loadEnv.js';
 
 // Import models
 import User from './models/User.js';
@@ -9,8 +9,6 @@ import Event from './models/Event.js';
 import Attendance from './models/Attendance.js';
 import EventAttendance from './models/EventAttendance.js';
 import AttendanceSettings from './models/AttendanceSettings.js';
-
-dotenv.config({ path: '.env.local' });
 
 // Sample data arrays
 const departments = [
@@ -52,6 +50,26 @@ const locations = [
   'Multipurpose Hall', 'Lecture Hall 101', 'Workshop Area'
 ];
 
+// The three fixed demo logins. Override the emails per deployment if needed;
+// the passwords come from the SEED_*_PASSWORD variables.
+const DEMO_ACCOUNTS = {
+  admin: {
+    email: process.env.SEED_ADMIN_EMAIL || 'admin@college.edu',
+    name: 'Admin User',
+    registrationId: 'ADMIN123'
+  },
+  faculty: {
+    email: process.env.SEED_FACULTY_EMAIL || 'faculty@college.edu',
+    name: 'Dr. Faculty User',
+    registrationId: 'FAC001'
+  },
+  student: {
+    email: process.env.SEED_STUDENT_EMAIL || 'student@college.edu',
+    name: 'Student User',
+    registrationId: 'STU0001'
+  }
+};
+
 // Helper functions
 const getRandomElement = (array) => array[Math.floor(Math.random() * array.length)];
 
@@ -80,12 +98,42 @@ const generateRegistrationId = (role, index) => {
 
 // Connect to MongoDB
 const connectDB = async () => {
-  try {
-    await mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/attendance_system');
-    console.log('✅ MongoDB connected successfully');
-  } catch (error) {
-    console.error('❌ MongoDB connection error:', error);
+  const uri = process.env.MONGODB_URI;
+  if (!uri) {
+    console.error('❌ MONGODB_URI is not set. Copy .env.example to .env.local and fill it in.');
     process.exit(1);
+  }
+
+  try {
+    const conn = await mongoose.connect(uri, { serverSelectionTimeoutMS: 10000 });
+    console.log(`✅ MongoDB connected to ${conn.connection.host}`);
+    console.log(`📊 Target database: ${conn.connection.name}`);
+    return conn.connection.name;
+  } catch (error) {
+    console.error('❌ MongoDB connection error:', error.message);
+    process.exit(1);
+  }
+};
+
+// The seeder wipes every collection, so make that explicit before it runs.
+// Pass --yes (or set SEED_CONFIRM=yes) to skip the prompt in CI.
+const confirmWipe = async (dbName) => {
+  if (process.argv.includes('--yes') || process.env.SEED_CONFIRM === 'yes') return;
+  if (!process.stdin.isTTY) {
+    console.error('\n❌ Refusing to wipe non-interactively. Re-run with --yes if that is intended.');
+    process.exit(1);
+  }
+
+  const readline = await import('readline/promises');
+  const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
+  const answer = await rl.question(
+    `\n⚠️  This DELETES all users, departments, events and attendance in "${dbName}".\n   Type the database name to continue: `
+  );
+  rl.close();
+
+  if (answer.trim() !== dbName) {
+    console.log('🛑 Aborted — nothing was deleted.');
+    process.exit(0);
   }
 };
 
@@ -112,7 +160,7 @@ const seedDepartments = async () => {
     return createdDepartments;
   } catch (error) {
     console.error('❌ Error seeding departments:', error);
-    return [];
+    throw error;
   }
 };
 
@@ -133,27 +181,27 @@ const seedUsers = async (departmentIds) => {
 
     // Create hardcoded admin user first
     users.push({
-      name: "Admin User",
-      email: "admin@college.edu",
+      name: DEMO_ACCOUNTS.admin.name,
+      email: DEMO_ACCOUNTS.admin.email,
       password: adminPassword,
       role: 'admin',
       department: getRandomElement(departmentIds),
-      registrationId: "ADMIN123",
+      registrationId: DEMO_ACCOUNTS.admin.registrationId,
       faceData: [],
       isActive: true
     });
 
     // Create hardcoded faculty user
     users.push({
-      name: "Dr. Faculty User",
-      email: "facultyfacerecognition@gmail.com",
+      name: DEMO_ACCOUNTS.faculty.name,
+      email: DEMO_ACCOUNTS.faculty.email,
       password: facultyPassword,
       role: 'faculty',
       department: getRandomElement(departmentIds),
-      registrationId: "FAC001",
+      registrationId: DEMO_ACCOUNTS.faculty.registrationId,
       faceData: [{
         imageId: `face_${Date.now()}_faculty`,
-        imageUrl: `https://via.placeholder.com/300x300?text=Faculty+User`,
+        imageUrl: `https://placehold.co/300x300?text=Faculty+User`,
         imageKit_id: `imagekit_${Date.now()}_faculty`,
         createdAt: getRandomDateInRange(60, 0)
       }],
@@ -162,15 +210,15 @@ const seedUsers = async (departmentIds) => {
 
     // Create hardcoded student user
     users.push({
-      name: "Student User",
-      email: "facerecognition@gmail.com",
+      name: DEMO_ACCOUNTS.student.name,
+      email: DEMO_ACCOUNTS.student.email,
       password: studentPassword,
       role: 'student',
       department: getRandomElement(departmentIds),
-      registrationId: "STU0001",
+      registrationId: DEMO_ACCOUNTS.student.registrationId,
       faceData: [{
         imageId: `face_${Date.now()}_student`,
-        imageUrl: `https://via.placeholder.com/300x300?text=Student+User`,
+        imageUrl: `https://placehold.co/300x300?text=Student+User`,
         imageKit_id: `imagekit_${Date.now()}_student`,
         createdAt: getRandomDateInRange(90, 0)
       }],
@@ -206,7 +254,7 @@ const seedUsers = async (departmentIds) => {
         registrationId: generateRegistrationId('faculty', i + 2),
         faceData: Math.random() > 0.3 ? [{
           imageId: `face_${Date.now()}_${i}`,
-          imageUrl: `https://via.placeholder.com/300x300?text=Face+${i}`,
+          imageUrl: `https://placehold.co/300x300?text=Face+${i}`,
           imageKit_id: `imagekit_${Date.now()}_${i}`,
           createdAt: getRandomDateInRange(60, 0)
         }] : [],
@@ -227,7 +275,7 @@ const seedUsers = async (departmentIds) => {
         registrationId: generateRegistrationId('student', i + 2),
         faceData: Math.random() > 0.2 ? [{
           imageId: `face_${Date.now()}_${i}`,
-          imageUrl: `https://via.placeholder.com/300x300?text=Face+${i}`,
+          imageUrl: `https://placehold.co/300x300?text=Face+${i}`,
           imageKit_id: `imagekit_${Date.now()}_${i}`,
           createdAt: getRandomDateInRange(90, 0)
         }] : [],
@@ -240,7 +288,7 @@ const seedUsers = async (departmentIds) => {
     return createdUsers;
   } catch (error) {
     console.error('❌ Error seeding users:', error);
-    return [];
+    throw error;
   }
 };
 
@@ -294,7 +342,7 @@ const seedEvents = async (departmentIds, userIds) => {
     return createdEvents;
   } catch (error) {
     console.error('❌ Error seeding events:', error);
-    return [];
+    throw error;
   }
 };
 
@@ -328,7 +376,7 @@ const seedAttendance = async (userIds) => {
           date: new Date(date.setHours(0, 0, 0, 0)), // Start of day
           checkIn: {
             time: checkInTime,
-            imageUrl: `https://via.placeholder.com/200x200?text=CheckIn+${user.name.split(' ')[0]}`,
+            imageUrl: `https://placehold.co/200x200?text=CheckIn+${user.name.split(' ')[0]}`,
             confidence: 0.85 + Math.random() * 0.14, // 85-99% confidence
             method: getRandomElement(['face_recognition', 'qr_code', 'manual']),
             location: getRandomElement(['Main Gate', 'Side Entrance', 'Faculty Block']),
@@ -336,7 +384,7 @@ const seedAttendance = async (userIds) => {
           },
           checkOut: hasCheckOut ? {
             time: checkOutTime,
-            imageUrl: `https://via.placeholder.com/200x200?text=CheckOut+${user.name.split(' ')[0]}`,
+            imageUrl: `https://placehold.co/200x200?text=CheckOut+${user.name.split(' ')[0]}`,
             confidence: 0.85 + Math.random() * 0.14,
             method: getRandomElement(['face_recognition', 'qr_code', 'manual']),
             location: getRandomElement(['Main Gate', 'Side Entrance', 'Faculty Block']),
@@ -443,7 +491,8 @@ const seedDatabase = async () => {
   try {
     console.log('🌱 Starting database seeding...\n');
 
-    await connectDB();
+    const dbName = await connectDB();
+    await confirmWipe(dbName);
     await clearData();
 
     console.log('\n📊 Seeding data...');
@@ -470,21 +519,23 @@ const seedDatabase = async () => {
     console.log(`   • Event Attendance Records: ${await EventAttendance.countDocuments()}`);
     console.log(`   • Attendance Settings: ✅ Created`);
 
-    console.log('\n🔐 Test Account Credentials:');
-    console.log('==========================================');
-    console.log('✅ Admin, Faculty, and Student accounts created');
-    console.log('📧 Check your secure password manager for credentials');
-    console.log('🔒 For security, passwords are not displayed here');
-    console.log('==========================================');
+    console.log('\n🔐 Demo Accounts (passwords come from your .env.local, not printed here):');
+    console.log('==========================================================');
+    console.log(`   admin   → ${DEMO_ACCOUNTS.admin.email}   (SEED_ADMIN_PASSWORD)`);
+    console.log(`   faculty → ${DEMO_ACCOUNTS.faculty.email} (SEED_FACULTY_PASSWORD)`);
+    console.log(`   student → ${DEMO_ACCOUNTS.student.email} (SEED_STUDENT_PASSWORD)`);
+    console.log('   every other generated user uses SEED_DEFAULT_PASSWORD');
+    console.log('==========================================================');
 
-    console.log('\n💡 Note: Store credentials securely and change default passwords in production');
+    console.log('\n💡 Change these passwords before showing the app to anyone outside the team.');
 
+    process.exitCode = 0;
   } catch (error) {
     console.error('❌ Error seeding database:', error);
+    process.exitCode = 1;
   } finally {
     await mongoose.connection.close();
     console.log('\n🔌 Database connection closed');
-    process.exit(0);
   }
 };
 

@@ -1,22 +1,30 @@
+# Render blueprint for the backend API.
+#
+# Deploy via Render → New → Blueprint, or create a Web Service manually with:
+#   Root Directory : server
+#   Build Command  : npm ci
+#   Start Command  : npm start
+#
+# Every envVar marked `sync: false` must be filled in from the Render dashboard.
 services:
-  # Backend API Service
   - type: web
     name: face-recognition-api
-    runtime: docker
-    plan: starter
+    runtime: node
+    plan: free
     region: oregon
     branch: main
-    dockerfilePath: ./Dockerfile.render
-    dockerContext: .
+    rootDir: server
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
     envVars:
       - key: NODE_ENV
         value: production
-      - key: PORT
-        value: 4000
+      # Render injects its own PORT; the app reads it from process.env.PORT.
       - key: MONGODB_URI
         sync: false
       - key: JWT_SECRET
-        sync: false
         generateValue: true
       - key: IMAGEKIT_PUBLIC_KEY
         sync: false
@@ -24,11 +32,8 @@ services:
         sync: false
       - key: IMAGEKIT_URL_ENDPOINT
         sync: false
+      # Deployed Vercel URLs, no trailing slash.
       - key: FRONTEND_URL
         sync: false
       - key: ADMIN_URL
         sync: false
-    healthCheckPath: /health
-    autoDeploy: true
-    buildCommand: npm ci --only=production
-    startCommand: npm start
