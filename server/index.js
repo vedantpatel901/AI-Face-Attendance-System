@@ -12,7 +12,7 @@ import attendanceRoutes from './routes/attendance.js';
 import departmentRoutes from './routes/departments.js';
 
 // Load environment variables
-dotenv.config({ path: './.env.local' });
+dotenv.config({ path: './.env' });
 
 // Create Express app
 const app = express();
@@ -25,14 +25,6 @@ app.use(cors()); // Enable CORS
 app.use(express.json({ limit: '50mb' })); // Parse JSON bodies with large size for images
 app.use(express.urlencoded({ extended: true, limit: '50mb' })); // Parse URL-encoded bodies
 
-// MongoDB Connection
-mongoose.connect(process.env.MONGODB_URI)
-  .then(() => console.log('MongoDB connected successfully'))
-  .catch(err => {
-    console.error('MongoDB connection error:', err);
-    process.exit(1);
-  });
-
 // Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
@@ -44,7 +36,22 @@ app.get('/', (req, res) => {
   res.send('Face Recognition Attendance System API is running');
 });
 
-// Start server
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
+// Start the API only after MongoDB is available. Otherwise requests reach
+// Mongoose while it is buffering and fail with a misleading query timeout.
+const startServer = async () => {
+  try {
+    await mongoose.connect(process.env.MONGODB_URI, {
+      serverSelectionTimeoutMS: 10000
+    });
+    console.log('MongoDB connected successfully');
+
+    app.listen(PORT, () => {
+      console.log(`Server running on port ${PORT}`);
+    });
+  } catch (err) {
+    console.error('MongoDB connection error:', err.message);
+    process.exit(1);
+  }
+};
+
+startServer();
