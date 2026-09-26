@@ -1,7 +1,6 @@
 import express from 'express';
 import mongoose from 'mongoose';
 import cors from 'cors';
-import dotenv from 'dotenv';
 import helmet from 'helmet';
 import compression from 'compression';
 import hometemplate from './utils/hometempate.js';
@@ -15,8 +14,8 @@ import eventRoutes from './routes/events.js';
 import demoRoutes from './routes/demo.js';
 import settingsRoutes from './routes/settings.js';
 
-// Load environment variables
-dotenv.config({ path: './.env.local' });
+// Load environment variables (.env.local, then .env; real env vars always win)
+import './utils/loadEnv.js';
 
 // Create Express app
 const app = express();
@@ -39,16 +38,39 @@ app.use(helmet({
 app.use(compression()); // Compress responses for better performance
 
 // CORS Configuration
+// Allowed origins come from FRONTEND_URL / ADMIN_URL (each may hold a
+// comma-separated list) plus anything extra in CORS_ORIGIN. Local dev ports are
+// always allowed so a fresh clone works with no configuration.
+const allowedOrigins = [
+  'http://localhost:3000',
+  'http://localhost:5173',
+  'http://localhost:5174',
+  process.env.FRONTEND_URL,
+  process.env.ADMIN_URL,
+  process.env.CORS_ORIGIN
+]
+  .filter(Boolean)
+  .flatMap((value) => value.split(','))
+  .map((origin) => origin.trim().replace(/\/$/, ''))
+  .filter(Boolean);
+
+const uniqueOrigins = [...new Set(allowedOrigins)];
+
 const corsOptions = {
-  origin: process.env.CORS_ORIGIN?.split(',') || [
-    'http://localhost:3000',
-    'http://localhost:5173',
-    'http://localhost:5174',
-    'https://face-recognition-attendance-system-flame.vercel.app',
-    'https://face-recognition-attendance-system-pi.vercel.app',
-    process.env.FRONTEND_URL,
-    process.env.ADMIN_URL
-  ].filter(Boolean),
+  origin: (origin, callback) => {
+    // Allow non-browser clients (curl, Postman, server-to-server) which send no Origin.
+    if (!origin || uniqueOrigins.includes(origin.replace(/\/$/, ''))) {
+      return callback(null, true);
+    }
+    // Any Vercel preview deployment of this project.
+    if (/^https:\/\/[a-z0-9-]+\.vercel\.app$/.test(origin)) {
+      return callback(null, true);
+    }
+    // Return false rather than an Error: the browser still blocks the request
+    // (no allow-origin header) but the server answers normally instead of 500.
+    console.warn(`⚠️  Blocked CORS request from origin: ${origin}`);
+    return callback(null, false);
+  },
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization', 'x-auth-token'],
