@@ -7,6 +7,15 @@ import { Parser } from 'json2csv';
 
 const router = express.Router();
 
+const createDateRange = (startDate, endDate) => {
+  const [startYear, startMonth, startDay] = startDate.split('-').map(Number);
+  const [endYear, endMonth, endDay] = endDate.split('-').map(Number);
+  const start = new Date(startYear, startMonth - 1, startDay);
+  const endExclusive = new Date(endYear, endMonth - 1, endDay + 1);
+
+  return { $gte: start, $lt: endExclusive };
+};
+
 // @route   POST api/attendance/mark
 // @desc    Mark attendance with face recognition
 // @access  Private
@@ -43,27 +52,20 @@ router.post('/mark', auth, async (req, res) => {
     
     // If checking in and no attendance record exists, create new one
     if (isCheckIn) {
+      const checkInTime = new Date();
+      const user = await User.findById(req.user.id).populate('department');
+      const cutoffHour = user.department?.settings?.lateCutoffHour ?? 10;
+      const cutoffMinute = user.department?.settings?.lateCutoffMinute ?? 0;
+      const lateCutoff = new Date(today);
+      lateCutoff.setHours(cutoffHour, cutoffMinute, 0, 0);
+      const status = checkInTime > lateCutoff ? 'late' : 'present';
       
       if (!attendance) {
-        // Get check-in cutoff time from settings (default: 10:00 AM)
-        const currentTime = new Date();
-        const user = await User.findById(req.user.id).populate('department');
-        
-        // Determine if the user is late
-        const cutoffHour = user.department?.settings?.lateCutoffHour || 10;
-        const cutoffMinute = user.department?.settings?.lateCutoffMinute || 0;
-        
-        const lateCutoff = new Date(today);
-        lateCutoff.setHours(cutoffHour, cutoffMinute, 0, 0);
-        
-        // Set status based on check-in time
-        const status = currentTime > lateCutoff ? 'late' : 'present';
-
         attendance = new Attendance({
           user: req.user.id,
           date: today,
           checkIn: {
-            time: new Date(),
+            time: checkInTime,
             imageUrl,
             confidence: confidence || 0,
             verified: confidence >= 0.8 // Auto-verify if confidence is high
@@ -73,11 +75,13 @@ router.post('/mark', auth, async (req, res) => {
         });
       } else {
         attendance.checkIn = {
-          time: new Date(),
+          time: checkInTime,
           imageUrl,
           confidence: confidence || 0,
           verified: confidence >= 0.8
         };
+        attendance.status = status;
+        attendance.rejection = {};
         
         if (location) {
           attendance.location = location;
@@ -141,10 +145,7 @@ router.get('/me', auth, async (req, res) => {
     let dateFilter = { user: req.user.id };
     
     if (startDate && endDate) {
-      dateFilter.date = {
-        $gte: new Date(startDate),
-        $lte: new Date(endDate)
-      };
+      dateFilter.date = createDateRange(startDate, endDate);
     }
     
     // Pagination
@@ -259,10 +260,7 @@ router.get('/', adminAuth, async (req, res) => {
     
     // Date filter
     if (startDate && endDate) {
-      filter.date = {
-        $gte: new Date(startDate),
-        $lte: new Date(endDate)
-      };
+      filter.date = createDateRange(startDate, endDate);
     }
     
     // User filter
@@ -371,45 +369,32 @@ router.patch('/:id/verify', adminAuth, async (req, res) => {
 });
 
 // @route   PATCH api/attendance/:id/reject
-// @desc    Reject attendance check-in or check-out (admin only)
+// @desc    Reject a complete attendance record (admin only)
 // @access  Private/Admin
 router.patch('/:id/reject', adminAuth, async (req, res) => {
   try {
-    const { type } = req.body; // type can be 'checkIn' or 'checkOut'
-    
-    if (!type || (type !== 'checkIn' && type !== 'checkOut')) {
-      return res.status(400).json({ message: 'Invalid rejection type' });
-    }
-    
     const attendance = await Attendance.findById(req.params.id);
     
     if (!attendance) {
       return res.status(404).json({ message: 'Attendance record not found' });
     }
-    
-    // Check if the type exists on the record
-    if (!attendance[type] || !attendance[type].time) {
-      return res.status(400).json({ message: `No ${type === 'checkIn' ? 'check-in' : 'check-out'} record found` });
+
+    if (!attendance.checkIn?.time || !attendance.checkOut?.time) {
+      return res.status(400).json({
+        message: 'Both check-in and check-out are required to reject attendance'
+      });
     }
-    
-    // If rejecting check-in on a record with check-out, clear both
-    if (type === 'checkIn' && attendance.checkOut.time) {
-      attendance.checkOut = {};
-    }
-    
-    // Reset the specified field
-    attendance[type] = {};
-    attendance.verifiedBy = req.user.id;
-    
-    // If check-in was rejected and this is the only record for the day, set status to absent
-    if (type === 'checkIn' && !attendance.checkOut.time) {
-      attendance.status = 'absent';
-    }
-    
+
+    attendance.status = 'absent';
+    attendance.rejection = {
+      rejectedAt: new Date(),
+      rejectedBy: req.user.id
+    };
+
     await attendance.save();
     
     res.json({
-      message: `${type === 'checkIn' ? 'Check-in' : 'Check-out'} rejected successfully`,
+      message: 'Attendance rejected; user marked absent',
       attendance
     });
   } catch (error) {
@@ -458,7 +443,10 @@ router.put('/:id', adminAuth, async (req, res) => {
     }
     
     // Update other fields
-    if (status) attendance.status = status;
+    if (status) {
+      attendance.status = status;
+      if (status !== 'absent') attendance.rejection = {};
+    }
     if (notes) attendance.notes = notes;
     
     attendance.verifiedBy = req.user.id;

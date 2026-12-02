@@ -74,9 +74,10 @@ const AttendanceCapture = () => {
       const response = await axios.get(
         `/api/attendance/me?startDate=${today}&endDate=${today}`
       );
-      if (response.data.length > 0) {
-        setCurrentAttendance(response.data[0]);
-        const attendance = response.data[0];
+      const attendanceRecords = response.data.records;
+      if (attendanceRecords.length > 0) {
+        setCurrentAttendance(attendanceRecords[0]);
+        const attendance = attendanceRecords[0];
         if (attendance.checkIn?.time && !attendance.checkOut?.time) {
           setCaptureType("check-out");
         }
@@ -320,8 +321,14 @@ const AttendanceCapture = () => {
                   </h2>
                   <div className="inline-flex px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-sm font-medium">
                     {currentAttendance.status === 'present' ? 'Present' : 
-                     currentAttendance.status === 'late' ? 'Late' : 'Pending'}
+                     currentAttendance.status === 'late' ? 'Late' :
+                     currentAttendance.status === 'absent' ? 'Absent' : 'Pending'}
                   </div>
+                  {currentAttendance.rejection?.rejectedAt && (
+                    <p role="status" className="mt-3 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+                      An administrator marked your attendance absent. Your recorded check-in and check-out details are retained for review.
+                    </p>
+                  )}
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

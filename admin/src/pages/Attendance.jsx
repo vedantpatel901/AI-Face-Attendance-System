@@ -31,7 +31,6 @@ const Attendance = () => {
   const [currentPage, setCurrentPage] = useState(1)
   const [totalPages, setTotalPages] = useState(1)
   const [departments, setDepartments] = useState([])
-  const [expandedRecord, setExpandedRecord] = useState(null)
   
   useEffect(() => {
     fetchAttendanceRecords()
@@ -45,7 +44,7 @@ const Attendance = () => {
       const response = await axios.get(`/api/attendance?startDate=${dateRange.startDate}&endDate=${dateRange.endDate}`)
       
       // Filter data based on search term and filters
-      let filteredRecords = response.data
+      let filteredRecords = response.data.records
       
       // Apply filters
       if (filter.status) {
@@ -133,7 +132,8 @@ const Attendance = () => {
   const handleVerifyAttendance = async (recordId, type) => {
     try {
       await axios.patch(`/api/attendance/${recordId}/verify`, { type })
-      toast.success(`${type.charAt(0).toUpperCase() + type.slice(1)} verified successfully`)
+      const attendanceType = type === 'checkIn' ? 'Check-in' : 'Check-out'
+      toast.success(`${attendanceType} verified successfully`)
       
       // Update the record in the UI
       setAttendanceRecords(records => 
@@ -156,12 +156,14 @@ const Attendance = () => {
     }
   }
   
-  const handleRejectAttendance = async (recordId, type) => {
-    if (!window.confirm(`Are you sure you want to reject this ${type}?`)) return
+  const handleRejectAttendance = async (recordId) => {
+    const record = attendanceRecords.find(item => item._id === recordId)
+    const userName = record?.user?.name || 'This user'
+    if (!window.confirm(`Reject this attendance and mark ${userName} absent?`)) return
     
     try {
-      await axios.patch(`/api/attendance/${recordId}/reject`, { type })
-      toast.success(`${type.charAt(0).toUpperCase() + type.slice(1)} rejected successfully`)
+      const response = await axios.patch(`/api/attendance/${recordId}/reject`)
+      toast.success(`${userName} marked absent`)
       
       // Update the record in the UI
       setAttendanceRecords(records => 
@@ -169,20 +171,16 @@ const Attendance = () => {
           if (record._id === recordId) {
             return {
               ...record,
-              [type]: {
-                ...record[type],
-                time: null,
-                imageUrl: null,
-                verified: false
-              }
+              status: response.data.attendance.status,
+              rejection: response.data.attendance.rejection
             }
           }
           return record
         })
       )
     } catch (error) {
-      console.error(`Error rejecting ${type}:`, error)
-      toast.error(`Failed to reject ${type}`)
+      console.error('Error rejecting attendance:', error)
+      toast.error(error.response?.data?.message || 'Failed to reject attendance')
     }
   }
   
@@ -447,10 +445,7 @@ const Attendance = () => {
               </thead>
               <tbody className="bg-white divide-y divide-gray-200">
                 {attendanceRecords.map((record) => (
-                  <tr 
-                    key={record._id} 
-                    className={expandedRecord === record._id ? 'bg-purple-50' : 'hover:bg-gray-50'}
-                  >
+                  <tr key={record._id} className="hover:bg-gray-50">
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="flex items-center">
                         <div className="flex-shrink-0 h-10 w-10">
@@ -506,13 +501,52 @@ const Attendance = () => {
                       </span>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                      <button
-                        type="button"
-                        onClick={() => setExpandedRecord(expandedRecord === record._id ? null : record._id)}
-                        className="text-purple-600 hover:text-purple-900"
-                      >
-                        {expandedRecord === record._id ? 'Hide Details' : 'View Details'}
-                      </button>
+                      {record.checkIn?.time && record.checkOut?.time ? (
+                        <div className="flex min-w-[230px] flex-col gap-2">
+                          {[
+                            { type: 'checkIn', label: 'Check-in' },
+                            { type: 'checkOut', label: 'Check-out' }
+                          ].map(({ type, label }) => (
+                            <div key={type} className="flex items-center justify-between gap-3">
+                              <span className="text-xs font-medium text-gray-600">{label}</span>
+                              <div className="flex items-center gap-1.5">
+                                {record[type].verified ? (
+                                  <span className="rounded-md bg-green-50 px-2 py-1 text-xs font-medium text-green-700 ring-1 ring-inset ring-green-600/20">
+                                    Verified
+                                  </span>
+                                ) : (
+                                  <button
+                                    type="button"
+                                    onClick={() => handleVerifyAttendance(record._id, type)}
+                                    className="inline-flex items-center rounded-md bg-green-50 px-2 py-1 text-xs font-semibold text-green-700 ring-1 ring-inset ring-green-600/20 transition hover:bg-green-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600"
+                                  >
+                                    <CheckIcon className="mr-1 h-3.5 w-3.5" />
+                                    Verify
+                                  </button>
+                                )}
+                              </div>
+                            </div>
+                          ))}
+                          {record.status === 'absent' ? (
+                            <span className="self-end rounded-md bg-red-50 px-2 py-1 text-xs font-medium text-red-700 ring-1 ring-inset ring-red-600/20">
+                              Marked Absent
+                            </span>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => handleRejectAttendance(record._id)}
+                              className="inline-flex items-center self-end rounded-md bg-red-50 px-2 py-1 text-xs font-semibold text-red-700 ring-1 ring-inset ring-red-600/20 transition hover:bg-red-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
+                            >
+                              <XMarkIcon className="mr-1 h-3.5 w-3.5" />
+                              Reject attendance
+                            </button>
+                          )}
+                        </div>
+                      ) : (
+                        <span className="text-xs text-gray-500">
+                          Review available after check-in and check-out
+                        </span>
+                      )}
                     </td>
                   </tr>
                 ))}

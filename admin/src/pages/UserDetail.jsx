@@ -57,7 +57,7 @@ const UserDetail = () => {
         const endDate = today.toISOString().split('T')[0]
         
         const attendanceResponse = await axios.get(`/api/attendance?userId=${id}&startDate=${startDate}&endDate=${endDate}`)
-        setRecentAttendance(attendanceResponse.data.slice(0, 10)) // Show only 10 most recent records
+        setRecentAttendance(attendanceResponse.data.records.slice(0, 10)) // Show only 10 most recent records
       } catch (error) {
         console.error('Error fetching user details:', error)
         toast.error('User not found or error fetching details')

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import axios from 'axios'
+import toast from 'react-hot-toast'
 import { UsersIcon, ClockIcon, CheckCircleIcon, XCircleIcon, BuildingOfficeIcon } from '@heroicons/react/24/outline'
 
 const Dashboard = () => {
@@ -31,7 +32,7 @@ const Dashboard = () => {
         
         // Simulate fetching today's attendance
         const attendanceResponse = await axios.get(`/api/attendance?startDate=${today}&endDate=${today}`)
-        const todayAttendance = attendanceResponse.data
+        const todayAttendance = attendanceResponse.data.records
         
         // Simulate fetching departments
         const departmentsResponse = await axios.get('/api/departments')
@@ -55,6 +56,7 @@ const Dashboard = () => {
         
       } catch (error) {
         console.error('Error fetching dashboard data:', error)
+        toast.error('Failed to load dashboard data')
       } finally {
         setLoading(false)
       }
